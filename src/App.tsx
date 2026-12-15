@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   ArrowDown, ArrowUpRight, Code2, Database, Download, ExternalLink,
   FileText, Gauge, Github, GitPullRequest, Layers3, Mail, Menu,
@@ -191,6 +191,11 @@ function App() {
   const t = copy[language];
   const isArabic = language === 'ar';
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+  }, [language, isArabic]);
+
   const downloadCv = async () => {
     setCvBusy(true);
     setCvError(false);
@@ -201,7 +206,7 @@ function App() {
       const binary = window.atob(encoded);
       const bytes = new Uint8Array(binary.length);
       for (let index=0; index<binary.length; index+=1) bytes[index] = binary.charCodeAt(index);
-      const file = new Blob([bytes],{type:'application/pdf'});
+      const file = new Blob([bytes.buffer as ArrayBuffer],{type:'application/pdf'});
       const objectUrl = URL.createObjectURL(file);
       const anchor = document.createElement('a');
       anchor.href = objectUrl;
