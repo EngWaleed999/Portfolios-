@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   ArrowDown, ArrowUpRight, Code2, Database, Download, ExternalLink,
-  FileText, Gauge, Github, GitPullRequest, Layers3, Mail, Menu,
+  FileText, Gauge, GitPullRequest, Layers3, Mail, Menu,
   MessageCircle, Network, Server, ShieldCheck, Workflow, X, Check,
 } from 'lucide-react';
 
@@ -383,7 +383,7 @@ function App() {
               <span className="section-index">{t.contact.index}</span><h2>{t.contact.title}</h2><p>{t.contact.intro}</p>
               <div className="contact-direct"><span>{t.contact.emailTitle}</span><a href={'mailto:'+emailAddress}>{emailAddress}<ArrowUpRight size={15}/></a><small>{t.contact.emailText}</small></div>
               <div className="social-links">
-                <a href={githubUrl} target="_blank" rel="noreferrer"><Github size={17}/>{t.misc.github}<ExternalLink size={13}/></a>
+                <a href={githubUrl} target="_blank" rel="noreferrer"><Code2 size={17}/>{t.misc.github}<ExternalLink size={13}/></a>
                 <a href={'mailto:'+emailAddress}><Mail size={17}/>{t.misc.email}<ArrowUpRight size={13}/></a>
               </div>
             </div>
