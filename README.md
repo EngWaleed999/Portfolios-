@@ -32,7 +32,7 @@ Do not commit the CV PDF to this portfolio repository. To update the CV, publish
 
 ## Contact form
 
-The contact form prepares an email addressed to `eng.waleed.alodiny@gmail.com`, including the visitor's name, email, selected topic, and message. On phones, it opens the device's selected email app through a `mailto:` link (Gmail can be selected as the handler). On desktop, it opens a pre-filled Gmail compose page. The website does not send the email automatically; the visitor reviews the draft and presses **Send**.
+The direct email link and contact form use the standard `mailto:` protocol, asking the visitor's device or browser to open its configured default email handler. The contact form pre-fills the recipient (`eng.waleed.alodiny@gmail.com`), subject, and message with the visitor's details. The website does not send email automatically; the visitor reviews the draft and presses **Send**.
 
 ## Typography and content
 
