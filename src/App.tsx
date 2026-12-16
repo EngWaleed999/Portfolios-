@@ -313,19 +313,21 @@ function App() {
         </section>
 
         <section className="section-pad about-section" id="about">
-          <div className="container about-grid">
-            <div className="about-mark">
-              <span className="section-index">{t.about.index}</span>
-              <div className="about-initials">WA<span>.</span></div>
-              <span className="about-side-note">{isArabic?'من الفكرة إلى التنفيذ':'FROM IDEA TO IMPLEMENTATION'}</span>
-            </div>
-            <div className="about-copy">
-              <h2>{t.about.title}</h2>
-              <p className="about-lead">{t.about.lead}</p>
-              <p>{t.about.detail}</p>
-              <p>{t.about.close}</p>
-              <div className="about-tags">{t.about.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-            </div>
+          <div className="container">
+            <article className="about-card">
+              <div className="about-mark">
+                <span className="section-index">{t.about.index}</span>
+                <div className="about-initials">WA<span>.</span></div>
+                <span className="about-side-note">{isArabic?'من الفكرة إلى التنفيذ':'FROM IDEA TO IMPLEMENTATION'}</span>
+              </div>
+              <div className="about-copy">
+                <h2>{t.about.title}</h2>
+                <p className="about-lead">{t.about.lead}</p>
+                <p>{t.about.detail}</p>
+                <p>{t.about.close}</p>
+                <div className="about-tags">{t.about.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
+              </div>
+            </article>
           </div>
         </section>
 
