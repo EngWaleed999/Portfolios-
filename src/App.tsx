@@ -89,7 +89,7 @@ const copy = {
       formTitle:'Give me a little context.',name:'Your name',email:'Your email',topic:'What do you need help with?',
       topicOptions:['Backend feature or API','Performance issue','Authentication or security','Background jobs or integrations','Technical discussion / project scoping','Something else'],
       details:'Tell me about the project or problem',placeholder:'What are you building? What is not working as expected? What result are you aiming for?',
-      send:'Open Gmail draft',opened:'Gmail opened with your message ready. Review it and press Send to deliver it.',formNote:'Gmail opens with the recipient and message details filled in. Review them before sending.',
+      send:'Open email draft',opened:'Your email draft is ready. Review it and press Send in your email app.',formNote:'On phones, this opens your selected email app. On desktop, it opens Gmail with the details filled in.',
       footerNote:'Built with care. Kept intentionally focused.',
     },
     misc:{github:'GitHub profile',email:'Email',loading:'Opening CV release…',downloadError:'The CV download is temporarily unavailable. Please contact me by email.',top:'Back to top'},
@@ -174,8 +174,8 @@ const copy = {
       formTitle:'علّمني أكثر عن فكرتك.',name:'اسمك',email:'إيميلك',topic:'وش تحتاج مساعدة فيه؟',
       topicOptions:['تطوير Backend أو API','مشكلة في الأداء','المصادقة أو الحماية','مهام بالخلفية أو ربط خدمات','مناقشة تقنية أو تحديد نطاق مشروع','شيء ثاني'],
       details:'قول لي عن المشروع أو المشكلة',placeholder:'وش تشتغل عليه؟ وإيش المشكلة اللي تواجهك؟ وإيش النتيجة اللي تتمنى توصل لها؟',
-      send:'افتح رسالة في Gmail',opened:'فتحنا لك رسالة في Gmail وفيها كل التفاصيل. راجعها واضغط إرسال عشان توصلني.',
-      formNote:'بيفتح Gmail ومعه المستلم وتفاصيل رسالتك جاهزة. راجعها قبل الإرسال.',
+      send:'افتح مسودة الإيميل',opened:'جهزنا لك مسودة الرسالة. راجعها واضغط إرسال من تطبيق البريد.',
+      formNote:'على الجوال يفتح تطبيق البريد المحدد عندك، وعلى الكمبيوتر يفتح Gmail ومعه كل التفاصيل.',
       footerNote:'مبني بعناية، ومركز على اللي يهم.',
     },
     misc:{github:'حساب GitHub',email:'الإيميل',loading:'جارٍ فتح رابط الـCV…',downloadError:'تحميل السيرة الذاتية غير متاح مؤقتًا. تواصل معي على الإيميل.',top:'ارجع للأعلى'},
@@ -221,14 +221,19 @@ function App() {
     const body = isArabic
       ? ['الاسم: '+form.name,'الإيميل: '+form.email,'نوع الطلب: '+form.topic,'','تفاصيل الرسالة:',form.details].join('\n')
       : ['Name: '+form.name,'Email: '+form.email,'Topic: '+form.topic,'','Message:',form.details].join('\n');
-    const gmailUrl = new URL('https://mail.google.com/mail/');
-    gmailUrl.searchParams.set('view','cm');
-    gmailUrl.searchParams.set('fs','1');
-    gmailUrl.searchParams.set('to',emailAddress);
-    gmailUrl.searchParams.set('su',subject);
-    gmailUrl.searchParams.set('body',body);
-    const gmailWindow = window.open(gmailUrl.toString(),'_blank');
-    if (!gmailWindow) window.location.assign(gmailUrl.toString());
+    const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobileDevice) {
+      const mailtoUrl = 'mailto:'+emailAddress+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      window.location.href = mailtoUrl;
+    } else {
+      const gmailUrl = new URL('https://mail.google.com/mail/u/0/');
+      gmailUrl.searchParams.set('to',emailAddress);
+      gmailUrl.searchParams.set('su',subject);
+      gmailUrl.searchParams.set('body',body);
+      gmailUrl.searchParams.set('tf','cm');
+      const gmailWindow = window.open(gmailUrl.toString(),'_blank');
+      if (!gmailWindow) window.location.assign(gmailUrl.toString());
+    }
     setContactStatus('opened');
   };
 
