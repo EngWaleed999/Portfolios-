@@ -186,7 +186,7 @@ const serviceIcons = [Code2, ShieldCheck, Workflow, Gauge];
 const serviceNumbers = ['01','02','03','04'];
 const emailAddress = 'eng.waleed.alodiny@gmail.com';
 const githubUrl = 'https://github.com/EngWaleed999';
-const cvReleaseUrl = import.meta.env.VITE_CV_RELEASE_URL?.trim() ?? '';
+const cvReleaseUrl = import.meta.env.VITE_CV_RELEASE_URL?.trim() || 'https://github.com/EngWaleed999/Portfolios-/releases/latest/download/waleed_Alodiny_Backend_v3.pdf';
 
 function App() {
   const [language,setLanguage] = useState<Language>('en');

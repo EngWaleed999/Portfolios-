@@ -18,17 +18,17 @@ pnpm preview
 
 ## CV download
 
-The site does not contain or modify a copy of the CV. The download button reads `VITE_CV_RELEASE_URL` and opens the public GitHub Release asset configured there.
+The site does not contain or modify a copy of the CV. The download button opens the public GitHub Release asset at `https://github.com/EngWaleed999/Portfolios-/releases/latest/download/waleed_Alodiny_Backend_v3.pdf`. This is the stable latest-release URL for the current asset (`waleed_Alodiny_Backend_v3.pdf`). An optional `VITE_CV_RELEASE_URL` environment variable can override it.
 
-Use a stable GitHub latest-release download URL so that replacing the PDF in a new release keeps the button working, for example:
+If you publish a newer CV, upload the replacement PDF to a new latest release using the exact same asset filename, so the existing button continues to work. The URL pattern is:
 
 ```text
 https://github.com/OWNER/REPOSITORY/releases/latest/download/EXACT-ASSET-FILENAME.pdf
 ```
 
-Add the exact URL as `VITE_CV_RELEASE_URL` in Vercel Project Settings → Environment Variables. For local development, add it to `.env.local`. The repository that hosts the release and its asset must be publicly downloadable for portfolio visitors.
+No Vercel environment variable is required for the current release URL. If you ever need to override it, add `VITE_CV_RELEASE_URL` in Vercel Project Settings → Environment Variables or in `.env.local` for local development. The release repository and asset must remain public.
 
-Do not commit the CV PDF to this portfolio repository. To update the CV, replace the release asset using the same filename when creating a new latest release.
+Do not commit the CV PDF to this portfolio repository. To update the CV, publish a new latest release and upload the new PDF with the same filename: `waleed_Alodiny_Backend_v3.pdf`.
 
 ## Contact form
 
