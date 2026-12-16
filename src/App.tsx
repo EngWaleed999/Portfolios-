@@ -89,7 +89,7 @@ const copy = {
       formTitle:'Give me a little context.',name:'Your name',email:'Your email',topic:'What do you need help with?',
       topicOptions:['Backend feature or API','Performance issue','Authentication or security','Background jobs or integrations','Technical discussion / project scoping','Something else'],
       details:'Tell me about the project or problem',placeholder:'What are you building? What is not working as expected? What result are you aiming for?',
-      send:'Send message',sending:'Sending your message…',sent:'Message sent. Thanks — I’ll reply by email.',fallback:'Automatic delivery failed. Your email app should open with the message ready to send.',formNote:'Your message is sent to my inbox. If automatic delivery fails, your email app opens with all fields filled.',
+      send:'Open email draft',opened:'Your email draft is ready. Review it and press Send in your email app.',formNote:'On phones, this opens your selected email app. On desktop, it opens Gmail with the details filled in.',
       footerNote:'Built with care. Kept intentionally focused.',
     },
     misc:{github:'GitHub profile',email:'Email',loading:'Opening CV release…',downloadError:'The CV download is temporarily unavailable. Please contact me by email.',top:'Back to top'},
@@ -174,8 +174,8 @@ const copy = {
       formTitle:'علّمني أكثر عن فكرتك.',name:'اسمك',email:'إيميلك',topic:'وش تحتاج مساعدة فيه؟',
       topicOptions:['تطوير Backend أو API','مشكلة في الأداء','المصادقة أو الحماية','مهام بالخلفية أو ربط خدمات','مناقشة تقنية أو تحديد نطاق مشروع','شيء ثاني'],
       details:'قول لي عن المشروع أو المشكلة',placeholder:'وش تشتغل عليه؟ وإيش المشكلة اللي تواجهك؟ وإيش النتيجة اللي تتمنى توصل لها؟',
-      send:'إرسال الرسالة',sending:'جاري إرسال الرسالة…',sent:'وصلت رسالتك، شكرًا لك! برد عليك على الإيميل.',fallback:'تعذّر الإرسال التلقائي. فتحنا لك تطبيق البريد برسالة جاهزة؛ اضغط إرسال هناك.',
-      formNote:'رسالتك بتنرسل لبريدي مباشرة. وإذا تعذّر الإرسال التلقائي، بيفتح لك تطبيق البريد ومعه كل التفاصيل.',
+      send:'افتح مسودة الإيميل',opened:'جهزنا لك مسودة الرسالة. راجعها واضغط إرسال من تطبيق البريد.',
+      formNote:'على الجوال يفتح تطبيق البريد المحدد عندك، وعلى الكمبيوتر يفتح Gmail ومعه كل التفاصيل.',
       footerNote:'مبني بعناية، ومركز على اللي يهم.',
     },
     misc:{github:'حساب GitHub',email:'الإيميل',loading:'جارٍ فتح رابط الـCV…',downloadError:'تحميل السيرة الذاتية غير متاح مؤقتًا. تواصل معي على الإيميل.',top:'ارجع للأعلى'},
@@ -193,7 +193,7 @@ function App() {
   const [menuOpen,setMenuOpen] = useState(false);
   const [cvError,setCvError] = useState(false);
   const [form,setForm] = useState({name:'',email:'',topic:'',details:''});
-  const [contactStatus,setContactStatus] = useState<'idle'|'sending'|'sent'|'fallback'>('idle');
+  const [contactStatus,setContactStatus] = useState<'idle'|'opened'>('idle');
   const t = copy[language];
   const isArabic = language === 'ar';
 
@@ -215,37 +215,26 @@ function App() {
     link.click();
   };
 
-  const submitContact = async (event:FormEvent<HTMLFormElement>) => {
+  const submitContact = (event:FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setContactStatus('sending');
     const subject = isArabic ? 'رسالة جديدة من الموقع الشخصي' : 'New portfolio enquiry';
-    const payload = new URLSearchParams();
-    payload.append('name',form.name);
-    payload.append('email',form.email);
-    payload.append('topic',form.topic);
-    payload.append('message',form.details);
-    payload.append('_subject',subject);
-    payload.append('_replyto',form.email);
-    payload.append('_template','table');
-    payload.append('_url',window.location.href);
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/'+emailAddress,{
-        method:'POST',
-        headers:{Accept:'application/json'},
-        body:payload,
-      });
-      const result = await response.json() as {success?:boolean|string;message?:string};
-      if (!response.ok || (result.success !== true && result.success !== 'true')) {
-        throw new Error(result.message || 'Form delivery failed');
-      }
-      setContactStatus('sent');
-      setForm({name:'',email:'',topic:'',details:''});
-    } catch {
-      const fallbackSubject = isArabic ? 'رسالة من الموقع الشخصي' : 'Portfolio enquiry';
-      const body = ['Name: '+form.name,'Email: '+form.email,'Topic: '+form.topic,'',form.details].join('\n');
-      window.location.href = 'mailto:'+emailAddress+'?subject='+encodeURIComponent(fallbackSubject)+'&body='+encodeURIComponent(body);
-      setContactStatus('fallback');
+    const body = isArabic
+      ? ['الاسم: '+form.name,'الإيميل: '+form.email,'نوع الطلب: '+form.topic,'','تفاصيل الرسالة:',form.details].join('\n')
+      : ['Name: '+form.name,'Email: '+form.email,'Topic: '+form.topic,'','Message:',form.details].join('\n');
+    const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobileDevice) {
+      const mailtoUrl = 'mailto:'+emailAddress+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      window.location.href = mailtoUrl;
+    } else {
+      const gmailUrl = new URL('https://mail.google.com/mail/u/0/');
+      gmailUrl.searchParams.set('to',emailAddress);
+      gmailUrl.searchParams.set('su',subject);
+      gmailUrl.searchParams.set('body',body);
+      gmailUrl.searchParams.set('tf','cm');
+      const gmailWindow = window.open(gmailUrl.toString(),'_blank');
+      if (!gmailWindow) window.location.assign(gmailUrl.toString());
     }
+    setContactStatus('opened');
   };
 
   return (
@@ -434,8 +423,8 @@ function App() {
                 {t.contact.topicOptions.map(option=><option key={option} value={option}>{option}</option>)}
               </select></label>
               <label><span>{t.contact.details}</span><textarea name="details" rows={5} value={form.details} onChange={event=>setForm({...form,details:event.target.value})} placeholder={t.contact.placeholder} required/></label>
-              <button className="button button-primary form-submit" type="submit" disabled={contactStatus==='sending'}>{contactStatus==='sending'?t.contact.sending:t.contact.send}<ArrowUpRight size={17}/></button>
-              {contactStatus!=='idle' && <p className={'form-feedback '+contactStatus} role="status">{t.contact[contactStatus]}</p>}
+              <button className="button button-primary form-submit" type="submit">{t.contact.send}<ArrowUpRight size={17}/></button>
+              {contactStatus==='opened' && <p className="form-feedback opened" role="status">{t.contact.opened}</p>}
               <p className="form-note"><FileText size={14}/>{t.contact.formNote}</p>
             </form>
           </div>

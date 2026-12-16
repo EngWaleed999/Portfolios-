@@ -32,9 +32,7 @@ Do not commit the CV PDF to this portfolio repository. To update the CV, publish
 
 ## Contact form
 
-The contact form sends the visitor's name, email, selected topic, and message to `eng.waleed.alodiny@gmail.com` through FormSubmit's AJAX endpoint. If automatic delivery fails, it opens a pre-filled `mailto:` draft as a fallback.
-
-On first use, FormSubmit sends an activation email to the recipient address. Confirm that email to activate delivery. FormSubmit documents that it holds submissions pending activation and forwards them after confirmation.
+The contact form prepares an email addressed to `eng.waleed.alodiny@gmail.com`, including the visitor's name, email, selected topic, and message. On phones, it opens the device's selected email app through a `mailto:` link (Gmail can be selected as the handler). On desktop, it opens a pre-filled Gmail compose page. The website does not send the email automatically; the visitor reviews the draft and presses **Send**.
 
 ## Typography and content
 
