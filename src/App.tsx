@@ -9,12 +9,12 @@ type Language = 'en' | 'ar';
 
 const copy = {
   en: {
-    nav: [{label:'Work',href:'#work'},{label:'Experience',href:'#experience'},{label:'Open source',href:'#open-source'},{label:'Services',href:'#services'},{label:'Contact',href:'#contact'}],
+    nav: [{label:'About',href:'#about'},{label:'Work',href:'#work'},{label:'Experience',href:'#experience'},{label:'Open source',href:'#open-source'},{label:'Services',href:'#services'},{label:'Contact',href:'#contact'}],
     hero: {
       eyebrow:'BACKEND ENGINEERING · PRACTICAL PROBLEM SOLVING',
       titleStart:'I build backend systems',
-      titleAccent:'that hold up under real work.',
-      description:'APIs, authentication, background processing, and performance work — designed around the problem, not just the framework.',
+      titleAccent:'built for real product problems.',
+      description:'I work on APIs, authentication, background processing, and performance — starting with the problem, then choosing the technology that fits.',
       primary:'Explore selected work',secondary:'Download CV',
       availability:'Open to backend roles and focused development work',
       note:'Good software is not just shipped. It stays understandable, secure, and dependable.',
@@ -22,6 +22,7 @@ const copy = {
       visualNodes:[{code:'01',title:'API layer',detail:'Validate · route'},{code:'02',title:'Application',detail:'Rules · security'},{code:'03',title:'Workers & data',detail:'Queue · persist'}],
       visualFooter:'RELIABILITY IS A FEATURE',
     },
+    about:{index:'THE PERSON BEHIND THE SYSTEMS',title:'Hi, I’m Waleed.',lead:'I’m focused on backend engineering and enjoy turning real product needs into dependable systems.',detail:'I’ve worked on projects during professional training and client engagements, alongside independent builds in authentication, session management, background processing, and performance work. I also follow applied AI and explore where it can make products and everyday workflows more useful.',close:'If you’re building something or dealing with a backend problem, tell me about it. We can work out a practical next step.',tags:['Backend APIs','Authentication','Background jobs','Performance','Applied AI']},
     metrics:{
       label:'MEASURED ENGINEERING OUTCOMES',title:'The numbers behind the work.',
       note:'POS figures are from the load-testing results stated in my CV. They are project measurements, not production SLAs.',
@@ -82,100 +83,102 @@ const copy = {
       note:'Not sure which category fits? Describe the problem first. We can define a sensible scope together.',
     },
     contact:{
-      index:'05 / START A CONVERSATION',title:'What are you trying to build or fix?',
-      intro:'Tell me what is happening, what you want to achieve, and where you are stuck. A short, clear brief is enough to start.',
-      emailTitle:'Prefer email?',emailText:'Send the context directly and include any relevant links or constraints.',
-      formTitle:'A little context helps.',name:'Your name',email:'Your email',topic:'What do you need help with?',
+      index:'05 / START A CONVERSATION',title:'What are you building or trying to fix?',
+      intro:'Tell me what you are working on, what is getting in the way, and what a good outcome would look like. A short brief is enough to start.',
+      emailTitle:'Prefer email?',emailText:'Send the details directly and include any useful links or constraints.',
+      formTitle:'Give me a little context.',name:'Your name',email:'Your email',topic:'What do you need help with?',
       topicOptions:['Backend feature or API','Performance issue','Authentication or security','Background jobs or integrations','Technical discussion / project scoping','Something else'],
-      details:'Describe the problem or project',placeholder:'What are you building? What is not working as expected? What would a good outcome look like?',
-      send:'Prepare email',formNote:'This form opens a pre-filled email in your email app. It does not store or send your details automatically.',
+      details:'Tell me about the project or problem',placeholder:'What are you building? What is not working as expected? What result are you aiming for?',
+      send:'Send message',sending:'Sending your message…',sent:'Message sent. Thanks — I’ll reply by email.',fallback:'Automatic delivery failed. Your email app should open with the message ready to send.',formNote:'Your message is sent to my inbox. If automatic delivery fails, your email app opens with all fields filled.',
       footerNote:'Built with care. Kept intentionally focused.',
     },
-    misc:{github:'GitHub profile',email:'Email',loading:'Preparing CV…',downloadError:'The CV could not be prepared. Please contact me by email.',top:'Back to top'},
+    misc:{github:'GitHub profile',email:'Email',loading:'Opening CV release…',downloadError:'The CV download is temporarily unavailable. Please contact me by email.',top:'Back to top'},
   },
   ar:{
-    nav:[{label:'الأعمال',href:'#work'},{label:'المسار المهني',href:'#experience'},{label:'المصدر المفتوح',href:'#open-source'},{label:'الخدمات',href:'#services'},{label:'تواصل',href:'#contact'}],
+    nav:[{label:'من أنا',href:'#about'},{label:'أعمالي',href:'#work'},{label:'خبرتي',href:'#experience'},{label:'مساهمات مفتوحة',href:'#open-source'},{label:'الخدمات',href:'#services'},{label:'تواصل',href:'#contact'}],
     hero:{
-      eyebrow:'هندسة الأنظمة الخلفية · حل المشكلات عمليًا',
-      titleStart:'أبني أنظمة خلفية',titleAccent:'تثبت كفاءتها في العمل الحقيقي.',
-      description:'أعمل على واجهات APIs والمصادقة ومعالجة المهام في الخلفية وتحسين الأداء؛ أبدأ من المشكلة واحتياج المنتج، ثم أختار الحل التقني المناسب.',
-      primary:'استكشف أعمالي',secondary:'تحميل السيرة الذاتية',
-      availability:'منفتح على فرص Backend ومهام التطوير المحددة',
-      note:'قيمة النظام لا تقاس بإطلاقه فقط؛ بل بقدرته على الاستمرار بأمان ووضوح واعتمادية.',
-      visualLabel:'رحلة الطلب داخل النظام',visualCaption:'تصور توضيحي لتدفق العمل',
-      visualNodes:[{code:'01',title:'واجهة API',detail:'تحقق · توجيه'},{code:'02',title:'طبقة التطبيق',detail:'قواعد · أمان'},{code:'03',title:'المهام والبيانات',detail:'طوابير · تخزين'}],
-      visualFooter:'الاعتمادية جزء من المنتج',
+      eyebrow:'Backend · حلول عملية لمشاكل حقيقية',
+      titleStart:'أبني أنظمة Backend',titleAccent:'تخدم الناس وتتحمل الشغل.',
+      description:'أشتغل على APIs والمصادقة والمهام اللي تشتغل بالخلفية وتحسين أداء الأنظمة. أبدأ بفهم المشكلة، وبعدها أختار التقنية اللي تخدم الحل.',
+      primary:'شوف شغلي',secondary:'حمّل الـCV',
+      availability:'متاح لفرص Backend ومشاريع تطوير محددة',
+      note:'مو كفاية إن النظام يشتغل؛ المهم يكون آمن وواضح وسهل تطويره.',
+      visualLabel:'كيف يمشي الطلب داخل النظام',visualCaption:'مثال مبسط لتدفق الطلب',
+      visualNodes:[{code:'01',title:'طبقة API',detail:'تحقق · توجيه'},{code:'02',title:'منطق التطبيق',detail:'قواعد · صلاحيات'},{code:'03',title:'المهام والبيانات',detail:'Queue · تخزين'}],
+      visualFooter:'النظام الموثوق جزء من المنتج',
     },
+    about:{index:'نبذة عني',title:'هلا، أنا وليد.',lead:'مهتم جدًا بمجال Backend، وأحب أبني أنظمة تحل مشاكل فعلية وتكون واضحة وسهلة التطوير.',detail:'اشتغلت على مشاريع خلال تدريبي ومع عملاء، وبنيت مشاريع مستقلة في المصادقة وإدارة الجلسات ومعالجة المهام وتحسين الأداء. وبرضه أتابع مجال الذكاء الاصطناعي وأجرب كيف ممكن يخدم المنتجات والشغل اليومي.',close:'عندك فكرة أو نظام يحتاج تطوير؟ اكتب لي وش تحتاج، ونشوف كيف نقدر نحولها لخطوة عملية.',tags:['Backend APIs','المصادقة','المهام الخلفية','تحسين الأداء','تطبيقات AI']},
     metrics:{
-      label:'نتائج هندسية مقاسة',title:'الأرقام التي تقف خلف العمل.',
-      note:'أرقام مشروع POS مأخوذة من نتائج اختبارات الضغط المذكورة في السيرة الذاتية؛ وهي نتائج قياس للمشروع وليست اتفاقيات أداء إنتاجية.',
+      label:'نتائج من اختبارات ومشاريع',title:'أرقام توضّح أثر الشغل.',
+      note:'هذه أرقام من اختبارات الضغط لمشروع POS، وليست وعود أداء على بيئة إنتاجية.',
       items:[{value:'95%',label:'انخفاض في زمن استجابة API'},{value:'17–18 ms',label:'وسيط زمن الاستجابة (Median)'},{value:'2×',label:'معدل المعالجة تحت الضغط'},{value:'+46 ألف',label:'طلب ضمن اختبارات الضغط'},{value:'70%',label:'انخفاض CPU في PostgreSQL لكل طلب'},{value:'99%',label:'انخفاض استعلامات قاعدة البيانات للصلاحيات'}],
     },
     work:{
-      index:'01 / أعمال مختارة',title:'أنظمة بُنيت لحل مشكلات فعلية.',
-      intro:'نعرض المشكلة والقرارات الهندسية والنتيجة؛ دون تضخيم حجم المشاريع أو الادعاء بأن كل عمل منصة ضخمة.',
-      challenge:'المشكلة',approach:'طريقة المعالجة',outcome:'النتيجة',
+      index:'01 / أعمال مختارة',title:'مشاريع اشتغلت عليها عشان تحل مشاكل فعلية.',
+      intro:'بتشوف هنا المشكلة، وليش اخترت الحل، وإيش كانت النتيجة — بدون مبالغة.',
+      challenge:'وش كانت المشكلة؟',approach:'كيف تعاملت معها؟',outcome:'وش كانت النتيجة؟',
       projects:[
-        {number:'01',period:'أكتوبر 2026',tag:'مشروع خاص · NDA',title:'تحسين أداء Backend لنظام POS',summary:'تحسين زمن الاستجابة وتقليل الضغط على قاعدة البيانات في نظام نقاط بيع لسوبرماركت.',challenge:'كانت مسارات API المتكررة وفحوصات الصلاحيات تنفذ عمليات على قاعدة البيانات أكثر مما يلزم، مما أثّر على زمن الاستجابة واستهلاك الموارد.',approach:'أُضيف التخزين المؤقت عبر Redis وتحسين فهارس SQL، مع تنظيم التطبيق باستخدام Clean Architecture وCQRS، وإتاحة الرجوع الآمن عند تعطل الكاش، إضافة إلى المعالجة غير المتزامنة عبر RabbitMQ.',outcome:'سجلت اختبارات الضغط انخفاضًا في زمن الاستجابة بنسبة 95%، ووسيط استجابة 17–18ms، ومضاعفة معدل المعالجة عبر أكثر من 46 ألف طلب، مع انخفاض 99% في استعلامات الصلاحيات و70% في استهلاك PostgreSQL لكل طلب.',stack:['C#','ASP.NET Core','PostgreSQL','Redis','Keycloak','Hangfire','RabbitMQ','Docker'],highlight:'انخفاض 95% في زمن الاستجابة'},
-        {number:'02',period:'أغسطس–سبتمبر 2026',tag:'KitSys · مشروع تدريبي',title:'خدمة معالجة الوسائط',summary:'خدمة خلفية تستقبل روابط الوسائط وتحولها إلى مهام معالجة يمكن تتبع حالتها.',challenge:'تنزيل الوسائط ومعالجتها يستغرق وقتًا؛ لذلك احتاجت الخدمة إلى حفظ حالة المهام، وإعادة المحاولة، والتعافي من الفشل، ومنع الطلبات المتزامنة من معالجة المورد نفسه.',approach:'بُنيت الخدمة باستخدام ASP.NET Core وClean Architecture. تولى Hangfire تنفيذ المهام وإعادة المحاولة، وحفظ PostgreSQL حالاتها، وحمت أقفال Redis الموزعة المقاطع الحرجة، مع التعامل الآمن مع مدخلات العمليات الخارجية.',outcome:'أُخرجت الأعمال الثقيلة من دورة طلب المستخدم، وأصبحت المهام قابلة للاستعادة، مع تنسيق المعالجة المتزامنة بدل ترك الطلبات تتسابق على المورد نفسه.',stack:['C#','ASP.NET Core','Hangfire','PostgreSQL','EF Core','Redis','Docker','xUnit'],highlight:'معالجة خلفية قابلة للاستعادة'},
-        {number:'03',period:'مشروع مستقل',tag:'NODE.JS · TYPESCRIPT',title:'خدمة المصادقة وإدارة الجلسات',summary:'خدمة هوية مستقلة تركز على أمان الجلسات للتطبيقات الموزعة.',challenge:'يجب أن تكون الجلسة قابلة للإلغاء والتجديد، ومحمية من إعادة استخدام الرموز المسروقة، دون الرجوع إلى قاعدة البيانات في كل طلب مصادق عليه.',approach:'تطبيق جلسات JWT عبر Cookies، وتدوير رموز التحديث واكتشاف إعادة استخدامها، وتخزين نسخة الرمز في Redis، وانتهاء صلاحية OTP، مع RBAC وحماية CSRF.',outcome:'حدّ واضح للمصادقة يتيح إبطال الجلسات فورًا، واكتشاف إعادة تشغيل الرموز، وإعادة استخدام ضوابط الأمان عبر أكثر من خدمة.',stack:['Node.js','TypeScript','Express','PostgreSQL','Prisma','Redis','NGINX','Zod'],highlight:'أمان الجلسات من التصميم',link:'https://github.com/EngWaleed999/remote-compute-platform',linkLabel:'عرض المستودع'},
-        {number:'04',period:'2026 · مشروع عميل',tag:'تطبيق جوال · بيان',title:'تطبيق بيان القرآني',summary:'تجربة قراءة وتعلّم صُممت انطلاقًا من احتياج حقيقي: تسهيل متابعة التلاوة والحفظ والمراجعة.',challenge:'بدأت الفكرة من حاجة متعلم يجد صعوبة في القراءة الصحيحة؛ ويحتاج إلى طريقة هادئة يستمع فيها للتلاوة، ثم يردد ويفهم ويتابع تقدمه.',approach:'طورت التطبيق باستخدام React Native وExpo، مع قراءة القرآن والاستماع للقراء، وميزة استمع وردد، وتفسير السعدي، وأحكام التجويد، وفواصل مستقلة للحفظ والقراءة والمراجعة، والبحث والثيمات وختمتي والأذكار.',outcome:'تحولت الحاجة التعليمية إلى تطبيق جوال متعدد الخصائص، يجمع أدوات التلاوة والفهم وتنظيم الورد اليومي. لا أذكر أرقام استخدام أو انتشار غير متاحة.',stack:['React Native','Expo','TypeScript','Audio','Offline Storage'],highlight:'تطبيق جوال لعميل',link:'https://expo.dev/artifacts/eas/tuczd62sUYigMEuCe3Sx2_yVr4AVcwpMP3XW1jF-zxM.apk',linkLabel:'تنزيل تطبيق Android'},
+        {number:'01',period:'أكتوبر 2026',tag:'مشروع خاص · NDA',title:'تحسين أداء Backend لنظام POS',summary:'اشتغلت على تقليل وقت استجابة الـAPI وتخفيف الضغط على قاعدة البيانات في نظام نقاط بيع لسوبرماركت.',challenge:'بعض طلبات API وفحوصات الصلاحيات كانت ترجع لقاعدة البيانات أكثر من اللازم، وهذا كان يرفع وقت الاستجابة ويستهلك موارد زيادة.',approach:'استخدمت Redis للكاش، وحسّنت SQL indexes، ونظّمت الكود بـ Clean Architecture وCQRS. كمان أضفت fallback للكاش ومعالجة غير متزامنة عبر RabbitMQ.',outcome:'في اختبارات الضغط، نزل وقت الاستجابة 95%، ووصل الـMedian إلى 17–18ms، وتضاعف معدل المعالجة عبر أكثر من 46 ألف طلب. وانخفضت استعلامات الصلاحيات 99% واستهلاك PostgreSQL لكل طلب 70%.',stack:['C#','ASP.NET Core','PostgreSQL','Redis','Keycloak','Hangfire','RabbitMQ','Docker'],highlight:'انخفاض 95% في زمن الاستجابة'},
+        {number:'02',period:'أغسطس–سبتمبر 2026',tag:'KitSys · مشروع تدريبي',title:'خدمة معالجة الوسائط',summary:'خدمة Backend تستقبل روابط وسائط وتحولها إلى مهام بالخلفية تقدر تتابع حالتها.',challenge:'تنزيل الوسائط يأخذ وقت، وما ينفع نخلي طلب المستخدم ينتظر. احتجنا نحفظ حالة كل مهمة، ونعيد المحاولة عند الفشل، وننظم الطلبات المتزامنة.',approach:'بنيت الخدمة بـ ASP.NET Core وClean Architecture. استخدمت Hangfire لتشغيل المهام وإعادة المحاولة، وPostgreSQL لحفظ حالتها، وRedis distributed locks لتنظيم الوصول للموارد، مع تشغيل الأوامر الخارجية بطريقة آمنة.',outcome:'صار تنزيل ومعالجة الوسائط يشتغل بالخلفية بدل ما يعلّق طلب المستخدم، وصارت حالة المهام محفوظة وقابلة للاستعادة، والطلبات المتزامنة تتنظم بدل ما تتعارض.',stack:['C#','ASP.NET Core','Hangfire','PostgreSQL','EF Core','Redis','Docker','xUnit'],highlight:'معالجة خلفية قابلة للاستعادة'},
+        {number:'03',period:'مشروع مستقل',tag:'NODE.JS · TYPESCRIPT',title:'خدمة المصادقة وإدارة الجلسات',summary:'خدمة مستقلة لتسجيل الدخول وإدارة الجلسات، مع تركيز خاص على الأمان في التطبيقات الموزعة.',challenge:'الجلسة لازم تقدر تلغيها وتجددها، وتكتشف لو أحد حاول يستخدم Refresh Token مسروق مرة ثانية، بدون ما نرجع لقاعدة البيانات في كل طلب.',approach:'طبقت JWT عبر Cookies، وRefresh Token Rotation مع كشف إعادة الاستخدام، وخزنت Token Version في Redis، وأضفت OTP وRBAC وحماية CSRF.',outcome:'صار عندنا Auth boundary واضح، نقدر من خلاله نلغي الجلسات بسرعة ونكتشف إعادة استخدام الرموز، ونشارك نفس ضوابط الأمان بين الخدمات.',stack:['Node.js','TypeScript','Express','PostgreSQL','Prisma','Redis','NGINX','Zod'],highlight:'أمان الجلسات من التصميم',link:'https://github.com/EngWaleed999/remote-compute-platform',linkLabel:'عرض المستودع'},
+        {number:'04',period:'2026 · مشروع عميل',tag:'تطبيق جوال · بيان',title:'تطبيق بيان القرآني',summary:'تطبيق يساعد المستخدم يقرأ القرآن ويتابع التلاوة والحفظ والمراجعة بطريقة أسهل.',challenge:'الفكرة بدأت من شخص كان يواجه صعوبة في القراءة الصحيحة، وكان يحتاج طريقة يسمع فيها الآية ويردد بعدها ويتابع تقدمه.',approach:'طورت التطبيق بـ React Native وExpo. فيه قراءة واستماع للقرآن، وميزة «استمع وردد»، وتفسير السعدي وأحكام التجويد، وفواصل للحفظ والقراءة والمراجعة، والبحث والثيمات وختمتي والأذكار.',outcome:'تحولت الفكرة إلى تطبيق جوال يجمع أدوات القراءة والتلاوة والفهم وتنظيم الورد اليومي. ما أذكر أرقام استخدام أو انتشار لأنها غير متوفرة عندي.',stack:['React Native','Expo','TypeScript','Audio','Offline Storage'],highlight:'تطبيق جوال لعميل',link:'https://expo.dev/artifacts/eas/tuczd62sUYigMEuCe3Sx2_yVr4AVcwpMP3XW1jF-zxM.apk',linkLabel:'تنزيل تطبيق Android'},
       ],
     },
     experience:{
-      index:'02 / الخبرة والتعليم',title:'المسار خلف هذه الأنظمة.',
-      intro:'خط زمني مختصر للتجارب والتدريب والتعليم الذي أسهم في تشكيل ممارستي في تطوير الأنظمة الخلفية.',
+      index:'02 / الخبرة والتعليم',title:'محطات من رحلتي.',
+      intro:'هذي أبرز المحطات اللي تعلمت واشتغلت فيها، من التدريب إلى المشاريع.',
       items:[
-        {date:'أكتوبر 2026',kind:'هندسة Backend',title:'نظام POS · الأداء والاعتمادية',organization:'مشروع خاص (NDA)',description:'العمل على أداء واجهات API، وكفاءة التحقق من الصلاحيات، والتخزين المؤقت، وفهارس قواعد البيانات، والمعالجة غير المتزامنة لنظام نقاط بيع.'},
-        {date:'مايو–سبتمبر 2026',kind:'تدريب مهني',title:'متدرب تطوير Backend',organization:'KitSys Information Technology',description:'بناء خدمة لمعالجة الوسائط باستخدام ASP.NET Core وPostgreSQL وHangfire وRedis. نُفذ الجزء الأساسي من الخدمة خلال أغسطس وسبتمبر ضمن فترة التدريب.'},
-        {date:'مايو 2026',kind:'التعليم',title:'بكالوريوس تقنية المعلومات',organization:'الجامعة اليمنية',description:'مشروع التخرج: Sahatek، تطبيق Flutter لإدارة جلسات الرعاية الصحية وسجلات التشخيص.'},
+        {date:'أكتوبر 2026',kind:'هندسة Backend',title:'نظام POS · الأداء والاعتمادية',organization:'مشروع خاص (NDA)',description:'اشتغلت على تحسين أداء الـAPI، وتسريع فحوصات الصلاحيات، والكاش وفهارس قاعدة البيانات، ومعالجة المهام بالخلفية لنظام نقاط بيع.'},
+        {date:'مايو–سبتمبر 2026',kind:'تدريب مهني',title:'متدرب تطوير Backend',organization:'KitSys Information Technology',description:'خلال التدريب بنيت خدمة لمعالجة الوسائط باستخدام ASP.NET Core وPostgreSQL وHangfire وRedis، وكان الشغل الأساسي عليها خلال أغسطس وسبتمبر.'},
+        {date:'مايو 2026',kind:'التعليم',title:'بكالوريوس تقنية المعلومات',organization:'الجامعة اليمنية',description:'مشروع التخرج كان Sahatek، تطبيق Flutter يساعد في تنظيم جلسات الرعاية الصحية وسجلات التشخيص.'},
       ],
     },
     openSource:{
-      index:'03 / المصدر المفتوح',title:'مساهمات في أنظمة يستخدمها المطورون.',
-      intro:'أهتم بالمساهمات التي تحسن سلوك النظام للمستخدمين والمساهمين، خصوصًا عندما يتطلب الإصلاح فهمًا دقيقًا وليس مجرد إضافة أسطر برمجية.',
+      index:'03 / Open Source',title:'أشارك في تحسين مشاريع يستخدمها المطورون.',
+      intro:'أحب أساهم في مشاريع فعلية، وأركز على فهم المشكلة وأثرها قبل ما أكتب الحل.',
       project:'Vendure',category:'إضافة Telemetry',prTitle:'احترام إعدادات instrumentations المخصصة في getSdkConfiguration',
-      status:'مفتوح · لم يُدمج بعد',issueLabel:'المشكلة الأصلية',
-      issueText:'كانت الإعدادات الافتراضية لـ OpenTelemetry تُنشأ حتى عند تمرير instrumentations مخصصة. الآثار الجانبية للمنشئات كانت قادرة على التأثير في إعدادات المستدعي.',
-      beforeTitle:'قبل الإصلاح',beforeText:'كان من الممكن تجاهل خيارات GraphQL المخصصة بصمت. ووثّقت المشكلة الأصلية حالة أنتج فيها طلب واحد إلى Admin API نحو 9,000 span في بيئة إنتاجية.',
-      afterTitle:'بعد التغيير المقترح',afterText:'لن تُنشأ الإعدادات الافتراضية عند تمرير قائمة مخصصة. ويختبر Regression Test أن منشئ HttpInstrumentation الافتراضي لا يُستدعى عند توفير إعدادات مخصصة.',
-      verification:'وصف الـPR يذكر نجاح ملفي اختبارات وثلاثة اختبارات باستخدام bun run test.',
-      caveat:'الـPR ما زال مفتوحًا؛ ولا أدّعي وجود قياس إنتاجي منشور بعد الإصلاح.',
+      status:'مفتوح على GitHub · ما اندمج للحين',issueLabel:'المشكلة اللي انبلغ عنها',
+      issueText:'كان Vendure ينشئ إعدادات OpenTelemetry الافتراضية حتى لو المطور مرر إعداداته الخاصة. والـconstructors كانت تسوي side effects ممكن تتغلب على إعدادات المطور.',
+      beforeTitle:'قبل التعديل',beforeText:'بعض إعدادات GraphQL المخصصة كانت تنترك بدون ما تنطبق. وفي المشكلة الأصلية، طلب واحد لـAdmin API وصل إلى حوالي 9,000 span في حالة إنتاجية.',
+      afterTitle:'وش تغير في الحل؟',afterText:'إذا المطور مرر قائمة instrumentations خاصة فيه، ما عاد ننشئ الإعدادات الافتراضية. وأضفت Regression Test يتأكد إن HttpInstrumentation الافتراضي ما ينشأ في هالحالة.',
+      verification:'حسب وصف الـPR، ملفين اختبارات وثلاثة Tests نجحوا باستخدام bun run test.',
+      caveat:'الـPR للحين مفتوح وما اندمج. وما عندي قياس إنتاجي بعد الإصلاح عشان أذكره.',
       prLink:'https://github.com/vendurehq/vendure/pull/6368',issueLink:'https://github.com/vendurehq/vendure/issues/6363',cta:'عرض Pull Request',
     },
     skills:{
-      index:'الأدوات والتقنيات',title:'الأدوات التي أعمل بها.',
-      intro:'مجموعة عملية لبناء خصائص Backend وصيانتها. مستوى الخبرة يختلف من تقنية إلى أخرى.',
+      index:'التقنيات',title:'الأدوات اللي أشتغل فيها.',
+      intro:'هذي التقنيات اللي استخدمتها في بناء وتطوير مشاريع Backend، وخبرتي تختلف من تقنية للثانية.',
       groups:[
         {title:'الخلفية وواجهات API',items:['C#','ASP.NET Core','Node.js','TypeScript','Express','REST APIs','Swagger / OpenAPI']},
         {title:'البيانات والرسائل',items:['PostgreSQL','Redis','MongoDB','EF Core','Prisma','RabbitMQ','Hangfire']},
         {title:'الأمان والاعتمادية',items:['JWT','Keycloak','RBAC','CSRF','Rate Limiting','Distributed Locking','Zod']},
         {title:'الاختبار والتشغيل',items:['xUnit','Moq','k6','Docker','NGINX','Linux','Git','Serilog','Grafana','Jaeger']},
       ],
-      cloud:'AWS · معرفة أساسية',
+      cloud:'AWS · أساسيات',
     },
     services:{
-      index:'04 / كيف أستطيع المساعدة',title:'مهام Backend واضحة النطاق.',
-      intro:'أركز على مهام هندسية وخصائص منتج محددة، لا على وعود ضخمة أو حزم عامة بعنوان «التحول الرقمي».',
+      index:'04 / وش أقدر أساعدك فيه',title:'شغل Backend واضح وعلى قد الاحتياج.',
+      intro:'أركز على مهام تطوير محددة وواضحة، وما أقدم وعود أكبر من نطاق الشغل.',
       items:[
-        {title:'واجهات Backend وخصائص API',text:'بناء REST endpoints أو تطويرها، وتنفيذ تدفقات العمل وحدود الخدمات.'},
-        {title:'المصادقة والصلاحيات',text:'جلسات JWT، والأدوار والصلاحيات، وCookies الآمنة، وربط مزودي الهوية.'},
-        {title:'المعالجة غير المتزامنة',text:'نقل الأعمال الطويلة إلى Jobs وQueues مع إعادة المحاولة والمهل الزمنية ومعالجة الفشل.'},
-        {title:'الأداء والاعتمادية',text:'تحليل بطء endpoints، والاستعلامات الزائدة، واستراتيجية الكاش، ومشكلات التزامن.'},
+        {title:'واجهات Backend وخصائص API',text:'بناء REST endpoints جديدة أو تطوير الموجودة، وتنفيذ متطلبات العمل وربط الخدمات ببعض.'},
+        {title:'المصادقة والصلاحيات',text:'إعداد جلسات JWT، وتنظيم الأدوار والصلاحيات، وحماية Cookies وربط مزود هوية مثل Keycloak.'},
+        {title:'المعالجة بالخلفية',text:'تشغيل المهام الطويلة بالخلفية مع retries وtimeouts والتعامل مع الأخطاء.'},
+        {title:'الأداء والاعتمادية',text:'فهم سبب بطء الـAPI، وتقليل الاستعلامات الزائدة، واختيار الكاش المناسب، وحل مشاكل التزامن.'},
       ],
-      note:'لست متأكدًا من تصنيف مشكلتك؟ اشرحها أولًا، ثم نحدد نطاقًا عمليًا يناسبها.',
+      note:'مو متأكد وش تحتاج بالضبط؟ اشرح لي المشكلة، ونحدد سوا وش الخطوة المناسبة.',
     },
     contact:{
-      index:'05 / لنبدأ محادثة',title:'ما الذي تريد بناءه أو إصلاحه؟',
-      intro:'اكتب ما الذي يحدث، وما النتيجة التي تريد الوصول إليها، وأين توقفت. وصف مختصر وواضح يكفي كبداية.',
-      emailTitle:'تفضل البريد الإلكتروني؟',emailText:'أرسل تفاصيل المشكلة مباشرة، وأرفق الروابط أو القيود المهمة.',
-      formTitle:'بعض التفاصيل تصنع فرقًا.',name:'الاسم',email:'البريد الإلكتروني',topic:'ما نوع المساعدة التي تحتاجها؟',
-      topicOptions:['ميزة Backend أو API','مشكلة أداء','المصادقة أو الأمان','المهام الخلفية أو التكاملات','نقاش تقني / تحديد نطاق مشروع','موضوع آخر'],
-      details:'اشرح المشكلة أو المشروع',placeholder:'ماذا تبني؟ ما الذي لا يعمل كما تتوقع؟ وما النتيجة التي تعتبرها نجاحًا؟',
-      send:'تجهيز رسالة البريد',formNote:'النموذج يفتح تطبيق البريد برسالة جاهزة. لا يخزن بياناتك ولا يرسلها تلقائيًا.',
-      footerNote:'صُنع بعناية، وبتركيز مقصود.',
+      index:'05 / خلّنا نتكلم',title:'وش المشروع أو المشكلة اللي في بالك؟',
+      intro:'اكتب لي وش تشتغل عليه، وش اللي تحتاجه، وإيش النتيجة اللي تبي توصل لها. حتى لو التفاصيل بسيطة، نقدر نبدأ منها.',
+      emailTitle:'تفضّل تكتب لي على الإيميل؟',emailText:'تقدر تراسلني مباشرة وترفق أي روابط أو تفاصيل تساعدني أفهم طلبك.',
+      formTitle:'علّمني أكثر عن فكرتك.',name:'اسمك',email:'إيميلك',topic:'وش تحتاج مساعدة فيه؟',
+      topicOptions:['تطوير Backend أو API','مشكلة في الأداء','المصادقة أو الحماية','مهام بالخلفية أو ربط خدمات','مناقشة تقنية أو تحديد نطاق مشروع','شيء ثاني'],
+      details:'قول لي عن المشروع أو المشكلة',placeholder:'وش تشتغل عليه؟ وإيش المشكلة اللي تواجهك؟ وإيش النتيجة اللي تتمنى توصل لها؟',
+      send:'إرسال الرسالة',sending:'جاري إرسال الرسالة…',sent:'وصلت رسالتك، شكرًا لك! برد عليك على الإيميل.',fallback:'تعذّر الإرسال التلقائي. فتحنا لك تطبيق البريد برسالة جاهزة؛ اضغط إرسال هناك.',
+      formNote:'رسالتك بتنرسل لبريدي مباشرة. وإذا تعذّر الإرسال التلقائي، بيفتح لك تطبيق البريد ومعه كل التفاصيل.',
+      footerNote:'مبني بعناية، ومركز على اللي يهم.',
     },
-    misc:{github:'حساب GitHub',email:'البريد الإلكتروني',loading:'جارٍ تجهيز الملف…',downloadError:'تعذر تجهيز السيرة الذاتية. يمكنك التواصل معي عبر البريد.',top:'العودة للأعلى'},
+    misc:{github:'حساب GitHub',email:'الإيميل',loading:'جارٍ فتح رابط الـCV…',downloadError:'تحميل السيرة الذاتية غير متاح مؤقتًا. تواصل معي على الإيميل.',top:'ارجع للأعلى'},
   },
 } as const;
 
@@ -183,13 +186,14 @@ const serviceIcons = [Code2, ShieldCheck, Workflow, Gauge];
 const serviceNumbers = ['01','02','03','04'];
 const emailAddress = 'eng.waleed.alodiny@gmail.com';
 const githubUrl = 'https://github.com/EngWaleed999';
+const cvReleaseUrl = import.meta.env.VITE_CV_RELEASE_URL?.trim() ?? '';
 
 function App() {
   const [language,setLanguage] = useState<Language>('en');
   const [menuOpen,setMenuOpen] = useState(false);
-  const [cvBusy,setCvBusy] = useState(false);
   const [cvError,setCvError] = useState(false);
   const [form,setForm] = useState({name:'',email:'',topic:'',details:''});
+  const [contactStatus,setContactStatus] = useState<'idle'|'sending'|'sent'|'fallback'>('idle');
   const t = copy[language];
   const isArabic = language === 'ar';
 
@@ -198,37 +202,50 @@ function App() {
     document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
   }, [language, isArabic]);
 
-  const downloadCv = async () => {
-    setCvBusy(true);
+  const downloadCv = () => {
     setCvError(false);
-    try {
-      const response = await fetch('/cv-pdf-base64.txt');
-      if (!response.ok) throw new Error('CV asset was not found');
-      const encoded = (await response.text()).trim();
-      const binary = window.atob(encoded);
-      const bytes = new Uint8Array(binary.length);
-      for (let index=0; index<binary.length; index+=1) bytes[index] = binary.charCodeAt(index);
-      const file = new Blob([bytes.buffer as ArrayBuffer],{type:'application/pdf'});
-      const objectUrl = URL.createObjectURL(file);
-      const anchor = document.createElement('a');
-      anchor.href = objectUrl;
-      anchor.download = 'Waleed-Khaled-Alodiny-CV.pdf';
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      window.setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
-    } catch {
+    if (!cvReleaseUrl) {
       setCvError(true);
-    } finally {
-      setCvBusy(false);
+      return;
     }
+    const link = document.createElement('a');
+    link.href = cvReleaseUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.click();
   };
 
-  const submitContact = (event:FormEvent<HTMLFormElement>) => {
+  const submitContact = async (event:FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const subject = isArabic ? 'استفسار من الموقع الشخصي' : 'Portfolio enquiry';
-    const body = ['Name: '+form.name,'Email: '+form.email,'Topic: '+form.topic,'',form.details].join('\n');
-    window.location.href = 'mailto:'+emailAddress+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    setContactStatus('sending');
+    const subject = isArabic ? 'رسالة جديدة من الموقع الشخصي' : 'New portfolio enquiry';
+    const payload = new URLSearchParams();
+    payload.append('name',form.name);
+    payload.append('email',form.email);
+    payload.append('topic',form.topic);
+    payload.append('message',form.details);
+    payload.append('_subject',subject);
+    payload.append('_replyto',form.email);
+    payload.append('_template','table');
+    payload.append('_url',window.location.href);
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/'+emailAddress,{
+        method:'POST',
+        headers:{Accept:'application/json'},
+        body:payload,
+      });
+      const result = await response.json() as {success?:boolean|string;message?:string};
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error(result.message || 'Form delivery failed');
+      }
+      setContactStatus('sent');
+      setForm({name:'',email:'',topic:'',details:''});
+    } catch {
+      const fallbackSubject = isArabic ? 'رسالة من الموقع الشخصي' : 'Portfolio enquiry';
+      const body = ['Name: '+form.name,'Email: '+form.email,'Topic: '+form.topic,'',form.details].join('\n');
+      window.location.href = 'mailto:'+emailAddress+'?subject='+encodeURIComponent(fallbackSubject)+'&body='+encodeURIComponent(body);
+      setContactStatus('fallback');
+    }
   };
 
   return (
@@ -266,7 +283,7 @@ function App() {
               <p className="hero-description">{t.hero.description}</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#work">{t.hero.primary}<ArrowUpRight size={17}/></a>
-                <button className="button button-quiet" type="button" onClick={downloadCv} disabled={cvBusy}><Download size={17}/>{cvBusy?t.misc.loading:t.hero.secondary}</button>
+                <button className="button button-quiet" type="button" onClick={downloadCv}><Download size={17}/>{t.hero.secondary}</button>
               </div>
               {cvError && <p className="inline-error" role="alert">{t.misc.downloadError}</p>}
               <div className="hero-availability"><span className="availability-led"/><span>{t.hero.availability}</span></div>
@@ -293,6 +310,23 @@ function App() {
             </div>
           </div>
           <div className="container hero-bottom"><span>SCROLL TO EXPLORE</span><a href="#metrics" aria-label="Scroll to outcomes"><ArrowDown size={17}/></a><span className="hero-bottom-rule"/><span>01 / 05</span></div>
+        </section>
+
+        <section className="section-pad about-section" id="about">
+          <div className="container about-grid">
+            <div className="about-mark">
+              <span className="section-index">{t.about.index}</span>
+              <div className="about-initials">WA<span>.</span></div>
+              <span className="about-side-note">{isArabic?'من الفكرة إلى التنفيذ':'FROM IDEA TO IMPLEMENTATION'}</span>
+            </div>
+            <div className="about-copy">
+              <h2>{t.about.title}</h2>
+              <p className="about-lead">{t.about.lead}</p>
+              <p>{t.about.detail}</p>
+              <p>{t.about.close}</p>
+              <div className="about-tags">{t.about.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
+            </div>
+          </div>
         </section>
 
         <section className="metrics-section" id="metrics">
@@ -400,7 +434,8 @@ function App() {
                 {t.contact.topicOptions.map(option=><option key={option} value={option}>{option}</option>)}
               </select></label>
               <label><span>{t.contact.details}</span><textarea name="details" rows={5} value={form.details} onChange={event=>setForm({...form,details:event.target.value})} placeholder={t.contact.placeholder} required/></label>
-              <button className="button button-primary form-submit" type="submit">{t.contact.send}<ArrowUpRight size={17}/></button>
+              <button className="button button-primary form-submit" type="submit" disabled={contactStatus==='sending'}>{contactStatus==='sending'?t.contact.sending:t.contact.send}<ArrowUpRight size={17}/></button>
+              {contactStatus!=='idle' && <p className={'form-feedback '+contactStatus} role="status">{t.contact[contactStatus]}</p>}
               <p className="form-note"><FileText size={14}/>{t.contact.formNote}</p>
             </form>
           </div>
