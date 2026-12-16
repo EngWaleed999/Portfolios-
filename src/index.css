@@ -219,9 +219,7 @@ p { font-size: 15px; line-height: 1.9; }
 .contact-direct > a { color: var(--teal); }
 .social-links a:hover { color: var(--coral); }
 .form-feedback { margin: 13px 0 0; }
-.form-feedback.sent { color: var(--teal); }
-.form-feedback.fallback { color: var(--gold); }
-.form-feedback.sending { color: var(--accent); }
+.form-feedback.opened { color: var(--teal); }
 .inline-error { color: var(--gold); }
 .footer-brand .brand-mark { border-color: rgba(183,165,246,.35); }
 
