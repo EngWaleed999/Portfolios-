@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   ArrowDown, ArrowUpRight, Code2, Database, Download, ExternalLink,
-  FileText, Gauge, GitPullRequest, Layers3, Mail, Menu,
+  FileText, Gauge, GitPullRequest, Layers3, Menu,
   MessageCircle, Network, Server, ShieldCheck, Workflow, X, Check,
 } from 'lucide-react';
 
@@ -64,8 +64,8 @@ const copy = {
       index:'TOOLBOX',title:'Tools I work with.',
       intro:'A practical toolkit for shipping and maintaining backend features. Familiarity levels vary by technology.',
       groups:[
-        {title:'Backend & APIs',items:['C#','ASP.NET Core','Node.js','TypeScript','Express','REST APIs','Swagger / OpenAPI']},
-        {title:'Data & messaging',items:['PostgreSQL','Redis','MongoDB','EF Core','Prisma','RabbitMQ','Hangfire']},
+        {title:'Backend & APIs',items:['C#','ASP.NET Core','Node.js','JavaScript','TypeScript','Express','NestJS','REST APIs','Swagger / OpenAPI']},
+        {title:'Data & messaging',items:['PostgreSQL','Redis','MongoDB','EF Core','Prisma','RabbitMQ','Message Brokers','Outbox Pattern','Saga Pattern','Hangfire','Background Jobs']},
         {title:'Security & reliability',items:['JWT','Keycloak','RBAC','CSRF','Rate limiting','Distributed locking','Zod']},
         {title:'Testing & delivery',items:['xUnit','Moq','k6','Docker','NGINX','Linux','Git','Serilog','Grafana','Jaeger']},
       ],
@@ -85,11 +85,11 @@ const copy = {
     contact:{
       index:'05 / START A CONVERSATION',title:'What are you building or trying to fix?',
       intro:'Tell me what you are working on, what is getting in the way, and what a good outcome would look like. A short brief is enough to start.',
-      emailTitle:'Prefer email?',emailText:'Send the details directly and include any useful links or constraints.',
+      emailTitle:'Prefer email?',emailText:'This link opens your default email app with my address ready as the recipient.',
       formTitle:'Give me a little context.',name:'Your name',email:'Your email',topic:'What do you need help with?',
       topicOptions:['Backend feature or API','Performance issue','Authentication or security','Background jobs or integrations','Technical discussion / project scoping','Something else'],
       details:'Tell me about the project or problem',placeholder:'What are you building? What is not working as expected? What result are you aiming for?',
-      send:'Open email draft',opened:'Your email draft is ready. Review it and press Send in your email app.',formNote:'On phones, this opens your selected email app. On desktop, it opens Gmail with the details filled in.',
+      send:'Open email draft',opened:'Your email draft is ready. Review it and press Send in your email app.',formNote:'Your default email app opens with the recipient, subject, and message filled in. Review the draft and send when ready.',
       footerNote:'Built with care. Kept intentionally focused.',
     },
     misc:{github:'GitHub profile',email:'Email',loading:'Opening CV release…',downloadError:'The CV download is temporarily unavailable. Please contact me by email.',top:'Back to top'},
@@ -149,8 +149,8 @@ const copy = {
       index:'التقنيات',title:'الأدوات اللي أشتغل فيها.',
       intro:'هذي التقنيات اللي استخدمتها في بناء وتطوير مشاريع Backend، وخبرتي تختلف من تقنية للثانية.',
       groups:[
-        {title:'الخلفية وواجهات API',items:['C#','ASP.NET Core','Node.js','TypeScript','Express','REST APIs','Swagger / OpenAPI']},
-        {title:'البيانات والرسائل',items:['PostgreSQL','Redis','MongoDB','EF Core','Prisma','RabbitMQ','Hangfire']},
+        {title:'الخلفية وواجهات API',items:['C#','ASP.NET Core','Node.js','JavaScript','TypeScript','Express','NestJS','REST APIs','Swagger / OpenAPI']},
+        {title:'البيانات والرسائل',items:['PostgreSQL','Redis','MongoDB','EF Core','Prisma','RabbitMQ','Message Brokers','Outbox Pattern','Saga Pattern','Hangfire','Background Jobs']},
         {title:'الأمان والاعتمادية',items:['JWT','Keycloak','RBAC','CSRF','Rate Limiting','Distributed Locking','Zod']},
         {title:'الاختبار والتشغيل',items:['xUnit','Moq','k6','Docker','NGINX','Linux','Git','Serilog','Grafana','Jaeger']},
       ],
@@ -170,12 +170,12 @@ const copy = {
     contact:{
       index:'05 / خلّنا نتكلم',title:'وش المشروع أو المشكلة اللي في بالك؟',
       intro:'اكتب لي وش تشتغل عليه، وش اللي تحتاجه، وإيش النتيجة اللي تبي توصل لها. حتى لو التفاصيل بسيطة، نقدر نبدأ منها.',
-      emailTitle:'تفضّل تكتب لي على الإيميل؟',emailText:'تقدر تراسلني مباشرة وترفق أي روابط أو تفاصيل تساعدني أفهم طلبك.',
+      emailTitle:'تفضّل تكتب لي على الإيميل؟',emailText:'الرابط يفتح تطبيق البريد الافتراضي عندك ويجهّز عنواني كمستلم.',
       formTitle:'علّمني أكثر عن فكرتك.',name:'اسمك',email:'إيميلك',topic:'وش تحتاج مساعدة فيه؟',
       topicOptions:['تطوير Backend أو API','مشكلة في الأداء','المصادقة أو الحماية','مهام بالخلفية أو ربط خدمات','مناقشة تقنية أو تحديد نطاق مشروع','شيء ثاني'],
       details:'قول لي عن المشروع أو المشكلة',placeholder:'وش تشتغل عليه؟ وإيش المشكلة اللي تواجهك؟ وإيش النتيجة اللي تتمنى توصل لها؟',
       send:'افتح مسودة الإيميل',opened:'جهزنا لك مسودة الرسالة. راجعها واضغط إرسال من تطبيق البريد.',
-      formNote:'على الجوال يفتح تطبيق البريد المحدد عندك، وعلى الكمبيوتر يفتح Gmail ومعه كل التفاصيل.',
+      formNote:'يفتح تطبيق البريد الافتراضي عندك، مع تعبئة المستلم والعنوان والرسالة. راجعها واضغط إرسال.',
       footerNote:'مبني بعناية، ومركز على اللي يهم.',
     },
     misc:{github:'حساب GitHub',email:'الإيميل',loading:'جارٍ فتح رابط الـCV…',downloadError:'تحميل السيرة الذاتية غير متاح مؤقتًا. تواصل معي على الإيميل.',top:'ارجع للأعلى'},
@@ -221,19 +221,8 @@ function App() {
     const body = isArabic
       ? ['الاسم: '+form.name,'الإيميل: '+form.email,'نوع الطلب: '+form.topic,'','تفاصيل الرسالة:',form.details].join('\n')
       : ['Name: '+form.name,'Email: '+form.email,'Topic: '+form.topic,'','Message:',form.details].join('\n');
-    const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if (isMobileDevice) {
-      const mailtoUrl = 'mailto:'+emailAddress+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-      window.location.href = mailtoUrl;
-    } else {
-      const gmailUrl = new URL('https://mail.google.com/mail/u/0/');
-      gmailUrl.searchParams.set('to',emailAddress);
-      gmailUrl.searchParams.set('su',subject);
-      gmailUrl.searchParams.set('body',body);
-      gmailUrl.searchParams.set('tf','cm');
-      const gmailWindow = window.open(gmailUrl.toString(),'_blank');
-      if (!gmailWindow) window.location.assign(gmailUrl.toString());
-    }
+    const mailtoUrl = 'mailto:'+emailAddress+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    window.location.href = mailtoUrl;
     setContactStatus('opened');
   };
 
@@ -406,10 +395,9 @@ function App() {
           <div className="container contact-grid">
             <div className="contact-copy">
               <span className="section-index">{t.contact.index}</span><h2>{t.contact.title}</h2><p>{t.contact.intro}</p>
-              <div className="contact-direct"><span>{t.contact.emailTitle}</span><a href={'mailto:'+emailAddress}>{emailAddress}<ArrowUpRight size={15}/></a><small>{t.contact.emailText}</small></div>
+              <div className="contact-direct"><span>{t.contact.emailTitle}</span><a href={'mailto:'+emailAddress+'?subject='+encodeURIComponent(isArabic?'رسالة جديدة من الموقع الشخصي':'Hello Waleed')} aria-label={isArabic?'إرسال رسالة إلى بريدي':'Send me an email'}>{emailAddress}<ArrowUpRight size={15}/></a><small>{t.contact.emailText}</small></div>
               <div className="social-links">
                 <a href={githubUrl} target="_blank" rel="noreferrer"><Code2 size={17}/>{t.misc.github}<ExternalLink size={13}/></a>
-                <a href={'mailto:'+emailAddress}><Mail size={17}/>{t.misc.email}<ArrowUpRight size={13}/></a>
               </div>
             </div>
             <form className="contact-form" onSubmit={submitContact}>
