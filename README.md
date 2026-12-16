@@ -1,6 +1,6 @@
 # Waleed Alodiny — Backend Engineering Portfolio
 
-A bilingual English / Arabic responsive portfolio built with React, TypeScript, and Vite.
+A bilingual English / Arabic portfolio built with React, TypeScript, and Vite.
 
 ## Run locally
 
@@ -16,30 +16,38 @@ pnpm build
 pnpm preview
 ```
 
-The production output is written to dist/.
+## CV download
+
+The site does not contain or modify a copy of the CV. The download button reads `VITE_CV_RELEASE_URL` and opens the public GitHub Release asset configured there.
+
+Use a stable GitHub latest-release download URL so that replacing the PDF in a new release keeps the button working, for example:
+
+```text
+https://github.com/OWNER/REPOSITORY/releases/latest/download/EXACT-ASSET-FILENAME.pdf
+```
+
+Add the exact URL as `VITE_CV_RELEASE_URL` in Vercel Project Settings → Environment Variables. For local development, add it to `.env.local`. The repository that hosts the release and its asset must be publicly downloadable for portfolio visitors.
+
+Do not commit the CV PDF to this portfolio repository. To update the CV, replace the release asset using the same filename when creating a new latest release.
+
+## Contact form
+
+The contact form sends the visitor's name, email, selected topic, and message to `eng.waleed.alodiny@gmail.com` through FormSubmit's AJAX endpoint. If automatic delivery fails, it opens a pre-filled `mailto:` draft as a fallback.
+
+On first use, FormSubmit sends an activation email to the recipient address. Confirm that email to activate delivery. FormSubmit documents that it holds submissions pending activation and forwards them after confirmation.
+
+## Typography and content
+
+The site uses the existing Thmanyah font files in `public/fonts/` for both English and Arabic: `thmanyahserifdisplay_Bold.otf` for headings and `thmanyahseriftext_Regular.otf` for body text.
+
+Portfolio copy is maintained in the `copy` object near the top of `src/App.tsx`, grouped by `en` and `ar`. Update both language versions together.
+
+The Vendure contribution is intentionally marked as an open, unmerged pull request. POS performance numbers are identified as load-test measurements, not production SLAs.
 
 ## Deploy to Vercel
 
 1. Import this GitHub repository into Vercel.
-2. Select Vite as the framework preset (normally detected automatically).
-3. Use pnpm build as the build command.
-4. Use dist as the output directory.
-5. Deploy. New pushes to the production branch can trigger deployments automatically.
-
-No environment variables are required for the portfolio itself.
-
-## CV download asset
-
-The original CV PDF is stored as a Base64 text asset at public/cv-pdf-base64.txt. The download action decodes it in the browser and saves it as Waleed-Khaled-Alodiny-CV.pdf.
-
-To replace the CV, encode the new PDF as a single-line Base64 string and replace that file. The public CV contains contact details, so keep it updated intentionally.
-
-## Contact form
-
-The form validates the required fields and opens a pre-filled email draft addressed to eng.waleed.alodiny@gmail.com. It does not store submissions or send them to a third-party service. A server-side form endpoint can be added later if automatic delivery is needed.
-
-## Content maintenance
-
-Most portfolio copy is kept in the copy object near the top of src/App.tsx, grouped by en and ar. Update both language versions together when changing a project, metric, timeline entry, or service.
-
-The site intentionally avoids claims not supported by the CV or linked public work. The Vendure contribution is marked as an open, unmerged pull request.
+2. Select Vite as the framework preset.
+3. Use `pnpm build` as the build command and `dist` as the output directory.
+4. Add `VITE_CV_RELEASE_URL` to the project environment variables.
+5. Deploy. Pushes to the production branch can trigger automatic deployments.
