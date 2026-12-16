@@ -49,3 +49,8 @@ The Vendure contribution is intentionally marked as an open, unmerged pull reque
 3. Use `pnpm build` as the build command and `dist` as the output directory.
 4. Add `VITE_CV_RELEASE_URL` to the project environment variables.
 5. Deploy. Pushes to the production branch can trigger automatic deployments.
+
+
+## Visual identity
+
+The portfolio uses a carbon-black foundation with restrained brand-derived accents. Technology labels use their recognizable hues (for example Node.js green, JavaScript yellow, TypeScript blue, Redis red, and .NET violet) while shared surfaces, typography, and spacing remain consistent across the site. The palette is designed to stay readable in both English and Arabic.

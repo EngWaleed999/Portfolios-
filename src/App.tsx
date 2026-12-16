@@ -331,7 +331,7 @@ function App() {
                 <div className="project-outcome"><span className="detail-label">{t.work.outcome}</span><p>{project.outcome}</p></div>
               </div>
               <div className="project-bottom">
-                <div className="tech-list">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div>
+                <div className="tech-list">{project.stack.map(tech=><span key={tech} data-tech={tech}>{tech}</span>)}</div>
                 <div className="project-end"><strong>{project.highlight}</strong>{'link' in project && project.link && <a href={project.link} target="_blank" rel="noreferrer">{project.linkLabel}<ExternalLink size={14}/></a>}</div>
               </div>
             </article>)}</div>
@@ -375,7 +375,7 @@ function App() {
           <div className="container">
             <div className="section-heading"><div><span className="section-index">{t.skills.index}</span><h2>{t.skills.title}</h2></div><p>{t.skills.intro}</p></div>
             <div className="skills-grid">{t.skills.groups.map((group,index)=><article className="skill-group" key={group.title}>
-              <span className="skill-group-number">0{index+1}</span><h3>{group.title}</h3><div className="tech-list">{group.items.map(item=><span key={item}>{item}</span>)}</div>
+              <span className="skill-group-number">0{index+1}</span><h3>{group.title}</h3><div className="tech-list">{group.items.map(item=><span key={item} data-tech={item}>{item}</span>)}</div>
             </article>)}</div>
             <p className="cloud-note"><Server size={15}/>{t.skills.cloud}</p>
           </div>
