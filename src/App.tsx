@@ -3,7 +3,7 @@ import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness,
   Bell, BookOpen, Check, Code2, Command, Cpu, Database, Download, ExternalLink,
   FileText, Gauge, GitPullRequest, Globe, GraduationCap, Home,
-  Layers3, Mail, Menu, MessageCircle, Network, Server, Settings, ShieldCheck, UserRound,
+  Layers3, Mail, Menu, MessageCircle, Network, Server, Settings, ShieldCheck,
   Terminal, Workflow, X,
 } from 'lucide-react';
 
