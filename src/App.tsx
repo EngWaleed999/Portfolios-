@@ -557,6 +557,7 @@ function App() {
               </div>
             </div>
           </div>
+        </section>
 
         <section className="metrics-band section-wrap reveal" id="metrics">
           <div className="metrics-band-heading">
