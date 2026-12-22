@@ -303,7 +303,7 @@ function App() {
           <a className="brand-lockup" href="#top" aria-label="Waleed Alodiny — home">
             <span className="brand-emblem">W<span>.</span></span>
             <span className="brand-identity">
-              <strong>WALEED ALODİNY</strong>
+              <strong>WALEED ALODINY</strong>
               <small>BACKEND ENGINEER <i /> SYSTEM BUILDER</small>
             </span>
           </a>
@@ -737,7 +737,7 @@ function App() {
         <div className="footer-main">
           <a className="brand-lockup" href="#top">
             <span className="brand-emblem">W<span>.</span></span>
-            <span className="brand-identity"><strong>WALEED ALODİNY</strong><small>BACKEND ENGINEER <i /> SYSTEM BUILDER</small></span>
+            <span className="brand-identity"><strong>WALEED ALODINY</strong><small>BACKEND ENGINEER <i /> SYSTEM BUILDER</small></span>
           </a>
           <span className="footer-message">{t.contact.footerNote}</span>
           <a className="footer-top" href="#top">{t.misc.top}<ArrowUpRight size={15} /></a>
