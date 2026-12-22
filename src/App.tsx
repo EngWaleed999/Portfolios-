@@ -1,10 +1,10 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness,
-  Check, Code2, Command, Cpu, Database, Download, ExternalLink,
+  BookOpen, Check, Code2, Command, Cpu, Database, Download, ExternalLink,
   FileText, Gauge, GitPullRequest, Globe, GraduationCap, Home,
   Layers3, Mail, Menu, MessageCircle, Network, Server, ShieldCheck,
-  Sparkles, Terminal, Workflow, X, Zap,
+  Terminal, Workflow, X, Zap,
 } from 'lucide-react';
 
 type Language = 'en' | 'ar';
@@ -276,7 +276,7 @@ function App() {
     setActiveProjectIndex((current) => (current + direction + projects.length) % projects.length);
   };
 
-  const handleProjectKeys = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleProjectKeys = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowRight') {
       event.preventDefault();
       moveProject(isArabic ? -1 : 1);
@@ -285,15 +285,6 @@ function App() {
       event.preventDefault();
       moveProject(isArabic ? 1 : -1);
     }
-  };
-
-  const navIcon = (href: string) => {
-    if (href === '#top') return Home;
-    if (href === '#work') return BriefcaseBusiness;
-    if (href === '#experience') return GraduationCap;
-    if (href === '#open-source') return GitPullRequest;
-    if (href === '#services') return Zap;
-    return Mail;
   };
 
   return (
@@ -421,7 +412,7 @@ function App() {
                 <div className="orbit-node node-api"><Network size={17} /><span>API</span></div>
                 <div className="orbit-node node-data"><Database size={17} /><span>DATA</span></div>
                 <div className="orbit-node node-worker"><Workflow size={17} /><span>JOBS</span></div>
-                <div className="scene-coordinate">37° 34' 12.8" N<br />SYSTEMS / 2026</div>
+                <div className="scene-coordinate">API / QUEUE / DATA<br />SYSTEMS / 2026</div>
               </div>
               <div className="console-flow">
                 <span><b>01</b> {isArabic ? 'استقبال الطلب' : 'REQUEST'}</span>
@@ -477,7 +468,7 @@ function App() {
                     <span className="art-orbit" />
                     <span className="art-orbit art-orbit-small" />
                     <span className="art-window">
-                      {index === 0 ? <Gauge size={36} /> : index === 1 ? <Workflow size={36} /> : index === 2 ? <ShieldCheck size={36} /> : <BookMarkGlyph />}
+                      {index === 0 ? <Gauge size={36} /> : index === 1 ? <Workflow size={36} /> : index === 2 ? <ShieldCheck size={36} /> : <BookOpen size={36} />}
                     </span>
                     <span className="art-code">{index === 0 ? 'PERF / 95%' : index === 1 ? 'WORKER / JOB' : index === 2 ? 'AUTH / JWT' : 'BYAN / MOBILE'}</span>
                     <span className="art-sheen" />
@@ -762,13 +753,5 @@ function App() {
   );
 }
 
-function BookMarkGlyph() {
-  return (
-    <span className="bookmark-glyph">
-      <span />
-      <i />
-    </span>
-  );
-}
 
 export default App;
