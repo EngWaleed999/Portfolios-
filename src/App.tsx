@@ -10,6 +10,7 @@ import {
 type Language = 'en' | 'ar';
 
 const serviceIcons = [Code2, ShieldCheck, Workflow, Gauge];
+const projectIcons = [Gauge, Workflow, ShieldCheck, BookOpen];
 const emailAddress = 'eng.waleed.alodiny@gmail.com';
 const githubUrl = 'https://github.com/EngWaleed999';
 const cvReleaseUrl = import.meta.env.VITE_CV_RELEASE_URL?.trim() || 'https://github.com/EngWaleed999/Portfolios-/releases/latest/download/waleed_Alodiny_Backend_v3.pdf';
@@ -191,6 +192,7 @@ const copy = {
 
 function App() {
   const [language, setLanguage] = useState<Language>('en');
+  const [languageChanging, setLanguageChanging] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cvError, setCvError] = useState(false);
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
@@ -202,12 +204,19 @@ function App() {
   const isArabic = language === 'ar';
   const projects = t.work.projects;
   const activeProject = projects[activeProjectIndex] ?? projects[0];
+  const ActiveProjectIcon = projectIcons[activeProjectIndex] ?? Gauge;
+
+  const toggleLanguage = () => {
+    setLanguageChanging(true);
+    setLanguage((current) => current === 'ar' ? 'en' : 'ar');
+    window.setTimeout(() => setLanguageChanging(false), 560);
+  };
 
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
     document.title = isArabic
-      ? 'وليد العوديني — مهندس Backend'
+      ? 'وليد العديني — مهندس Backend'
       : 'Waleed Alodiny — Backend Engineer';
   }, [language, isArabic]);
 
@@ -293,7 +302,7 @@ function App() {
   };
 
   return (
-    <div className="site-shell" dir={isArabic ? 'rtl' : 'ltr'} lang={language}>
+    <div className={languageChanging ? "site-shell language-transition" : "site-shell"} dir={isArabic ? "rtl" : "ltr"} lang={language}>
       <div className="ambient ambient-a" aria-hidden="true" />
       <div className="ambient ambient-b" aria-hidden="true" />
       <div className="ambient-grid" aria-hidden="true" />
@@ -334,7 +343,7 @@ function App() {
             <button
               className="language-toggle"
               type="button"
-              onClick={() => setLanguage(isArabic ? 'en' : 'ar')}
+              onClick={toggleLanguage}
               aria-label={isArabic ? 'Switch language to English' : 'تغيير اللغة إلى العربية'}
             >
               <Globe size={15} />
@@ -382,7 +391,7 @@ function App() {
               </div>
               <h1>
                 {isArabic ? 'وليد' : 'Waleed'}
-                <span className="hero-surname">{isArabic ? 'العوديني.' : 'Alodiny.'}</span>
+                <span className="hero-surname">{isArabic ? 'العديني.' : 'Alodiny.'}</span>
                 <span className="hero-role">{t.hero.titleStart}</span>
                 <span className="hero-highlight">{t.hero.titleAccent}</span>
               </h1>
@@ -406,35 +415,65 @@ function App() {
               </div>
             </div>
 
-            <div className="hero-console reveal" aria-label={t.hero.visualLabel}>
-              <div className="console-top">
-                <span><i /> {isArabic ? 'بنية النظام' : 'SYSTEM ARCHITECTURE'}</span>
-                <span className="console-top-meta">01 / 03</span>
+            <div className={"hero-console featured-console featured-console-" + (activeProjectIndex + 1)} aria-label={t.hero.visualLabel}>
+              <div className="featured-visual">
+                <div className="featured-wallpaper-grid" />
+                <div className="featured-wallpaper-orbit featured-wallpaper-orbit-a" />
+                <div className="featured-wallpaper-orbit featured-wallpaper-orbit-b" />
+                <div className="featured-project-icon"><ActiveProjectIcon size={62} strokeWidth={1.25} /></div>
+                <span className="featured-art-index">PROJECT / {activeProject.number}</span>
+                <span className="featured-art-code">{activeProject.highlight}</span>
+                <span className="featured-art-shine" />
               </div>
-              <div className="console-scene">
-                <div className="orbit orbit-one" />
-                <div className="orbit orbit-two" />
-                <div className="orbit-core">
-                  <div className="core-inner"><Cpu size={33} strokeWidth={1.25} /></div>
-                  <span className="core-ring ring-a" />
-                  <span className="core-ring ring-b" />
+              <div className="featured-info">
+                <div className="featured-info-top">
+                  <span><i /> {isArabic ? "المشروع المميز" : "FEATURED PROJECT"}</span>
+                  <span>{String(activeProjectIndex + 1).padStart(2, "0")} / 04</span>
                 </div>
-                <div className="orbit-node node-api"><Network size={17} /><span>API</span></div>
-                <div className="orbit-node node-data"><Database size={17} /><span>DATA</span></div>
-                <div className="orbit-node node-worker"><Workflow size={17} /><span>JOBS</span></div>
-                <div className="scene-coordinate">API / QUEUE / DATA<br />SYSTEMS / 2026</div>
+                <span className="featured-project-tag">{activeProject.tag}</span>
+                <h2>{activeProject.title}</h2>
+                <p>{activeProject.summary}</p>
+                <div className="featured-tech">
+                  {activeProject.stack.slice(0, 4).map((tech) => <span key={tech}>{tech}</span>)}
+                </div>
+                <a href="#work" className="featured-details-link">{isArabic ? "استكشف تفاصيل المشروع" : "Explore project details"}<ArrowUpRight size={16} /></a>
               </div>
-              <div className="console-flow">
-                <span><b>01</b> {isArabic ? 'استقبال الطلب' : 'REQUEST'}</span>
-                <i />
-                <span><b>02</b> {isArabic ? 'تنفيذ القواعد' : 'EXECUTE'}</span>
-                <i />
-                <span><b>03</b> {isArabic ? 'حفظ النتيجة' : 'PERSIST'}</span>
+            </div>
+          </div>
+
+          <div className="home-library reveal" aria-label={isArabic ? "مكتبة المشاريع" : "Project library"}>
+            <div className="home-library-heading">
+              <div><span className="library-eyebrow">{isArabic ? "مساحة مشاريعك" : "YOUR ENGINEERING LIBRARY"}</span><h2>{isArabic ? "اختر مشروعًا للبدء" : "Jump back into a project"}</h2></div>
+              <div className="library-controls">
+                <span>{String(projects.length).padStart(2, "0")} {isArabic ? "مشاريع" : "PROJECTS"}</span>
+                <button type="button" onClick={() => moveProject(isArabic ? 1 : -1)} aria-label={isArabic ? "المشروع السابق" : "Previous project"}><ArrowLeft size={16} /></button>
+                <button type="button" onClick={() => moveProject(isArabic ? -1 : 1)} aria-label={isArabic ? "المشروع التالي" : "Next project"}><ArrowRight size={16} /></button>
               </div>
-              <div className="console-bottom">
-                <span>{t.hero.visualFooter}</span>
-                <span className="console-status"><Check size={12} /> {isArabic ? 'جاهز' : 'OPERATIONAL'}</span>
-              </div>
+            </div>
+            <div className="project-dock" role="group" aria-label={isArabic ? 'اختيار المشروع' : 'Project selector'}>
+              {projects.map((project, index) => (
+                <button
+                  className={activeProjectIndex === index ? 'project-tile is-selected' : 'project-tile'}
+                  type="button"
+                  key={project.number}
+                  onClick={() => setActiveProjectIndex(index)}
+                  aria-pressed={activeProjectIndex === index}
+                >
+                  <span className="tile-meta"><b>{project.number}</b><i>{activeProjectIndex === index ? 'SELECTED' : 'PROJECT'}</i></span>
+                  <span className={'tile-art tile-art-' + (index + 1)} aria-hidden="true">
+                    <span className="art-grid" />
+                    <span className="art-orbit" />
+                    <span className="art-orbit art-orbit-small" />
+                    <span className="art-window">
+                      {index === 0 ? <Gauge size={36} /> : index === 1 ? <Workflow size={36} /> : index === 2 ? <ShieldCheck size={36} /> : <BookOpen size={36} />}
+                    </span>
+                    <span className="art-code">{index === 0 ? 'PERF / 95%' : index === 1 ? 'WORKER / JOB' : index === 2 ? 'AUTH / JWT' : 'BYAN / MOBILE'}</span>
+                    <span className="art-sheen" />
+                  </span>
+                  <span className="tile-title">{project.title}</span>
+                  <span className="tile-foot"><span>{project.tag}</span><ArrowUpRight size={14} /></span>
+                </button>
+              ))}
             </div>
           </div>
 
@@ -463,36 +502,6 @@ function App() {
           </div>
 
           <div className="project-workspace reveal" onKeyDown={handleProjectKeys}>
-            <div className="dock-heading">
-              <div><span className="dock-eyebrow">{isArabic ? 'تابع من حيث توقفت' : 'PICK UP WHERE I LEFT OFF'}</span><strong>{isArabic ? 'مشاريعي' : 'MY PROJECTS'}</strong></div>
-              <span className="dock-count">{String(projects.length).padStart(2, '0')} {isArabic ? 'مشاريع' : 'PROJECTS'} <i>·</i> 2026</span>
-            </div>
-            <div className="project-dock" role="group" aria-label={isArabic ? 'اختيار المشروع' : 'Project selector'}>
-              {projects.map((project, index) => (
-                <button
-                  className={activeProjectIndex === index ? 'project-tile is-selected' : 'project-tile'}
-                  type="button"
-                  key={project.number}
-                  onClick={() => setActiveProjectIndex(index)}
-                  aria-pressed={activeProjectIndex === index}
-                >
-                  <span className="tile-meta"><b>{project.number}</b><i>{activeProjectIndex === index ? 'SELECTED' : 'PROJECT'}</i></span>
-                  <span className={'tile-art tile-art-' + (index + 1)} aria-hidden="true">
-                    <span className="art-grid" />
-                    <span className="art-orbit" />
-                    <span className="art-orbit art-orbit-small" />
-                    <span className="art-window">
-                      {index === 0 ? <Gauge size={36} /> : index === 1 ? <Workflow size={36} /> : index === 2 ? <ShieldCheck size={36} /> : <BookOpen size={36} />}
-                    </span>
-                    <span className="art-code">{index === 0 ? 'PERF / 95%' : index === 1 ? 'WORKER / JOB' : index === 2 ? 'AUTH / JWT' : 'BYAN / MOBILE'}</span>
-                    <span className="art-sheen" />
-                  </span>
-                  <span className="tile-title">{project.title}</span>
-                  <span className="tile-foot"><span>{project.tag}</span><ArrowUpRight size={14} /></span>
-                </button>
-              ))}
-            </div>
-
             <div className="project-detail-panel" aria-live="polite">
               <div className="detail-panel-top">
                 <span className="detail-panel-index"><i className="selected-pulse" /> {isArabic ? 'تفاصيل المشروع' : 'PROJECT OVERVIEW'}</span>
@@ -548,7 +557,6 @@ function App() {
               </div>
             </div>
           </div>
-        </section>
 
         <section className="metrics-band section-wrap reveal" id="metrics">
           <div className="metrics-band-heading">
