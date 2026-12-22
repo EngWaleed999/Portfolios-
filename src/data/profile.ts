@@ -8,7 +8,7 @@ export const profileData: Profile = {
   email: 'eng.waleed.alodiny@gmail.com',
   phone: '737-728-787',
   github: 'https://github.com/EngWaleed999',
- // location: 'صنعاء، اليمن | متاح للعمل عن بُعد عالمياً',
+ // location: 'متاح للعمل عن بُعد عالمياً',
   status: 'متاح للفرص النوعية والمشاريع المتقدمة',
   stats: [
     {
