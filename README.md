@@ -53,4 +53,4 @@ The Vendure contribution is intentionally marked as an open, unmerged pull reque
 
 ## Visual identity
 
-The portfolio uses a carbon-black foundation with restrained brand-derived accents. Technology labels use their recognizable hues (for example Node.js green, JavaScript yellow, TypeScript blue, Redis red, and .NET violet) while shared surfaces, typography, and spacing remain consistent across the site. The palette is designed to stay readable in both English and Arabic.
+The portfolio uses a midnight-blue, PlayStation-inspired console interface with electric-blue and cyan accents, animated project tiles, a swipeable project shelf, and glass-like system navigation. Technology labels keep recognizable hues while shared surfaces, typography, and spacing remain consistent across English and Arabic. Motion is progressive enhancement only: content remains visible when animation APIs are unavailable or reduced motion is preferred.
