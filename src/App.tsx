@@ -1,11 +1,18 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
-  ArrowDown, ArrowUpRight, Code2, Database, Download, ExternalLink,
-  FileText, Gauge, GitPullRequest, Layers3, Menu,
-  MessageCircle, Network, Server, ShieldCheck, Workflow, X, Check,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness,
+  BookOpen, Check, Code2, Command, Cpu, Database, Download, ExternalLink,
+  FileText, Gauge, GitPullRequest, Globe, GraduationCap, Home,
+  Layers3, Mail, Menu, MessageCircle, Network, Server, ShieldCheck,
+  Terminal, Workflow, X,
 } from 'lucide-react';
 
 type Language = 'en' | 'ar';
+
+const serviceIcons = [Code2, ShieldCheck, Workflow, Gauge];
+const emailAddress = 'eng.waleed.alodiny@gmail.com';
+const githubUrl = 'https://github.com/EngWaleed999';
+const cvReleaseUrl = import.meta.env.VITE_CV_RELEASE_URL?.trim() || 'https://github.com/EngWaleed999/Portfolios-/releases/latest/download/waleed_Alodiny_Backend_v3.pdf';
 
 const copy = {
   en: {
@@ -182,25 +189,69 @@ const copy = {
   },
 } as const;
 
-const serviceIcons = [Code2, ShieldCheck, Workflow, Gauge];
-const serviceNumbers = ['01','02','03','04'];
-const emailAddress = 'eng.waleed.alodiny@gmail.com';
-const githubUrl = 'https://github.com/EngWaleed999';
-const cvReleaseUrl = import.meta.env.VITE_CV_RELEASE_URL?.trim() || 'https://github.com/EngWaleed999/Portfolios-/releases/latest/download/waleed_Alodiny_Backend_v3.pdf';
-
 function App() {
-  const [language,setLanguage] = useState<Language>('en');
-  const [menuOpen,setMenuOpen] = useState(false);
-  const [cvError,setCvError] = useState(false);
-  const [form,setForm] = useState({name:'',email:'',topic:'',details:''});
-  const [contactStatus,setContactStatus] = useState<'idle'|'opened'>('idle');
+  const [language, setLanguage] = useState<Language>('en');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [cvError, setCvError] = useState(false);
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
+  const [activeSection, setActiveSection] = useState('top');
+  const [form, setForm] = useState({ name: '', email: '', topic: '', details: '' });
+  const [contactStatus, setContactStatus] = useState<'idle' | 'opened'>('idle');
+
   const t = copy[language];
   const isArabic = language === 'ar';
+  const projects = t.work.projects;
+  const activeProject = projects[activeProjectIndex] ?? projects[0];
 
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+    document.title = isArabic
+      ? 'وليد العوديني — مهندس Backend'
+      : 'Waleed Alodiny — Backend Engineer';
   }, [language, isArabic]);
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-spy]'));
+    if (!('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection((visible.target as HTMLElement).id);
+      },
+      { rootMargin: '-18% 0px -62% 0px', threshold: [0.05, 0.2, 0.45] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach((item) => item.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -7% 0px' },
+    );
+
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
 
   const downloadCv = () => {
     setCvError(false);
@@ -215,219 +266,497 @@ function App() {
     link.click();
   };
 
-  const submitContact = (event:FormEvent<HTMLFormElement>) => {
+  const submitContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const subject = isArabic ? 'رسالة جديدة من الموقع الشخصي' : 'New portfolio enquiry';
     const body = isArabic
-      ? ['الاسم: '+form.name,'الإيميل: '+form.email,'نوع الطلب: '+form.topic,'','تفاصيل الرسالة:',form.details].join('\n')
-      : ['Name: '+form.name,'Email: '+form.email,'Topic: '+form.topic,'','Message:',form.details].join('\n');
-    const mailtoUrl = 'mailto:'+emailAddress+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      ? ['الاسم: ' + form.name, 'الإيميل: ' + form.email, 'نوع الطلب: ' + form.topic, '', 'تفاصيل الرسالة:', form.details].join('\n')
+      : ['Name: ' + form.name, 'Email: ' + form.email, 'Topic: ' + form.topic, '', 'Message:', form.details].join('\n');
+    const mailtoUrl = 'mailto:' + emailAddress + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     window.location.href = mailtoUrl;
     setContactStatus('opened');
   };
 
+  const moveProject = (direction: number) => {
+    setActiveProjectIndex((current) => (current + direction + projects.length) % projects.length);
+  };
+
+  const handleProjectKeys = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      moveProject(isArabic ? -1 : 1);
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      moveProject(isArabic ? 1 : -1);
+    }
+  };
+
   return (
-    <div className="site-shell" dir={isArabic?'rtl':'ltr'} lang={language}>
-      <header className="site-header">
-        <div className="container header-inner">
-          <a className="brand" href="#top" aria-label="Waleed Alodiny — home">
-            <span className="brand-mark">WA<span>.</span></span>
-            <span className="brand-copy"><strong>Waleed Alodiny</strong><small>BACKEND ENGINEER</small></span>
+    <div className="site-shell" dir={isArabic ? 'rtl' : 'ltr'} lang={language}>
+      <div className="ambient ambient-a" aria-hidden="true" />
+      <div className="ambient ambient-b" aria-hidden="true" />
+      <div className="ambient-grid" aria-hidden="true" />
+
+      <header className="topbar">
+        <div className="topbar-inner">
+          <a className="brand-lockup" href="#top" aria-label="Waleed Alodiny — home">
+            <span className="brand-emblem">W<span>.</span></span>
+            <span className="brand-identity">
+              <strong>WALEED ALODINY</strong>
+              <small>BACKEND ENGINEER <i /> SYSTEM BUILDER</small>
+            </span>
           </a>
-          <nav className="desktop-nav" aria-label={isArabic?'التنقل الرئيسي':'Main navigation'}>
-            {t.nav.map(item=><a href={item.href} key={item.href}>{item.label}</a>)}
+
+          <nav className="main-nav" aria-label={isArabic ? 'التنقل الرئيسي' : 'Main navigation'}>
+            {t.nav.map((item) => (
+              <a
+                className={activeSection === item.href.slice(1) ? 'nav-link is-active' : 'nav-link'}
+                href={item.href}
+                key={item.href}
+                aria-current={activeSection === item.href.slice(1) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
-          <div className="header-actions">
-            <button className="language-switch" type="button" onClick={()=>setLanguage(isArabic?'en':'ar')} aria-label={isArabic?'Switch language to English':'تغيير اللغة إلى العربية'}>
-              <span className="language-dot" />{isArabic?'EN':'عربي'}
+
+          <div className="topbar-actions">
+            <span className="online-indicator" title={isArabic ? 'متاح للفرص' : 'Available for opportunities'}>
+              <i />
+              <span>{isArabic ? 'متاح' : 'AVAILABLE'}</span>
+            </span>
+            <button
+              className="language-toggle"
+              type="button"
+              onClick={() => setLanguage(isArabic ? 'en' : 'ar')}
+              aria-label={isArabic ? 'Switch language to English' : 'تغيير اللغة إلى العربية'}
+            >
+              <Globe size={15} />
+              {isArabic ? 'EN' : 'عربي'}
             </button>
-            <a className="header-contact" href="#contact">{isArabic?'تواصل معي':'Let’s talk'}<ArrowUpRight size={15}/></a>
-            <button className="menu-toggle" type="button" onClick={()=>setMenuOpen(open=>!open)} aria-expanded={menuOpen} aria-label={menuOpen?'Close navigation':'Open navigation'}>
-              {menuOpen?<X size={21}/>:<Menu size={21}/>}
+            <a className="topbar-cta" href="#contact">
+              {isArabic ? 'ابدأ محادثة' : 'Let’s talk'}
+              <ArrowUpRight size={15} />
+            </a>
+            <button
+              className="menu-toggle"
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
-        {menuOpen && <nav className="mobile-nav" aria-label={isArabic?'التنقل الرئيسي':'Mobile navigation'}>
-          {t.nav.map(item=><a href={item.href} key={item.href} onClick={()=>setMenuOpen(false)}>{item.label}<ArrowUpRight size={15}/></a>)}
-        </nav>}
+        {menuOpen && (
+          <nav className="mobile-nav" aria-label={isArabic ? 'التنقل الرئيسي' : 'Mobile navigation'}>
+            {t.nav.map((item) => (
+              <a href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>
+                {item.label}
+                <ArrowUpRight size={15} />
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       <main>
-        <section className="hero section-pad" id="top">
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <div className="eyebrow"><span className="eyebrow-line"/>{t.hero.eyebrow}</div>
-              <h1>{t.hero.titleStart}{' '}<span className="accent-text">{t.hero.titleAccent}</span></h1>
-              <p className="hero-description">{t.hero.description}</p>
+        <section className="home-stage" id="top" data-spy>
+          <div className="stage-topline">
+            <span><i className="live-pulse" /> {isArabic ? 'مساحة العمل الشخصية' : 'PERSONAL WORKSPACE'}</span>
+            <span className="stage-version">PORTFOLIO SYSTEM <b>v 2.0</b></span>
+          </div>
+
+          <div className="stage-layout">
+            <div className="hero-copy reveal">
+              <div className="hero-eyebrow">
+                <span className="eyebrow-symbol"><Command size={14} /></span>
+                {t.hero.eyebrow}
+              </div>
+              <h1>
+                {isArabic ? 'وليد' : 'Waleed'}
+                <span className="hero-surname">{isArabic ? 'العوديني.' : 'Alodiny.'}</span>
+                <span className="hero-role">{t.hero.titleStart}</span>
+                <span className="hero-highlight">{t.hero.titleAccent}</span>
+              </h1>
+              <p className="hero-intro">{t.hero.description}</p>
+
               <div className="hero-actions">
-                <a className="button button-primary" href="#work">{t.hero.primary}<ArrowUpRight size={17}/></a>
-                <button className="button button-quiet" type="button" onClick={downloadCv}><Download size={17}/>{t.hero.secondary}</button>
+                <a className="action-primary" href="#work">
+                  <span>{t.hero.primary}</span>
+                  <ArrowUpRight size={17} />
+                </a>
+                <button className="action-secondary" type="button" onClick={downloadCv}>
+                  <Download size={16} />
+                  <span>{t.hero.secondary}</span>
+                </button>
               </div>
               {cvError && <p className="inline-error" role="alert">{t.misc.downloadError}</p>}
-              <div className="hero-availability"><span className="availability-led"/><span>{t.hero.availability}</span></div>
-              <p className="hero-note">{t.hero.note}</p>
+
+              <div className="hero-footnote">
+                <span className="footnote-icon"><ShieldCheck size={16} /></span>
+                <span>{t.hero.note}</span>
+              </div>
             </div>
 
-            <div className="hero-visual" aria-label={t.hero.visualLabel}>
-              <div className="visual-grid"/>
-              <div className="visual-header"><span>{t.hero.visualLabel}</span><span className="visual-caption">{t.hero.visualCaption}</span></div>
-              <div className="flow-map">
-                {t.hero.visualNodes.map((node,index)=><div className="flow-step" key={node.code}>
-                  <span className="flow-code">{node.code}</span>
-                  <span className="flow-icon">{index===0?<Network size={19}/>:index===1?<Layers3 size={19}/>:<Database size={19}/>}</span>
-                  <strong>{node.title}</strong><small>{node.detail}</small>
-                  {index<2 && <span className="flow-connector"><i/></span>}
-                </div>)}
+            <div className="hero-console reveal" aria-label={t.hero.visualLabel}>
+              <div className="console-top">
+                <span><i /> {isArabic ? 'بنية النظام' : 'SYSTEM ARCHITECTURE'}</span>
+                <span className="console-top-meta">01 / 03</span>
               </div>
-              <div className="visual-terminal">
-                <div className="terminal-dots"><i/><i/><i/></div>
-                <span><b>request</b> <em>→</em> validate <em>→</em> execute <em>→</em> persist</span>
-                <span className="terminal-status"><Check size={13}/>{isArabic?'تدفق منظم':'controlled flow'}</span>
+              <div className="console-scene">
+                <div className="orbit orbit-one" />
+                <div className="orbit orbit-two" />
+                <div className="orbit-core">
+                  <div className="core-inner"><Cpu size={33} strokeWidth={1.25} /></div>
+                  <span className="core-ring ring-a" />
+                  <span className="core-ring ring-b" />
+                </div>
+                <div className="orbit-node node-api"><Network size={17} /><span>API</span></div>
+                <div className="orbit-node node-data"><Database size={17} /><span>DATA</span></div>
+                <div className="orbit-node node-worker"><Workflow size={17} /><span>JOBS</span></div>
+                <div className="scene-coordinate">API / QUEUE / DATA<br />SYSTEMS / 2026</div>
               </div>
-              <div className="visual-footer"><span>01 — 03</span><span>{t.hero.visualFooter}</span></div>
+              <div className="console-flow">
+                <span><b>01</b> {isArabic ? 'استقبال الطلب' : 'REQUEST'}</span>
+                <i />
+                <span><b>02</b> {isArabic ? 'تنفيذ القواعد' : 'EXECUTE'}</span>
+                <i />
+                <span><b>03</b> {isArabic ? 'حفظ النتيجة' : 'PERSIST'}</span>
+              </div>
+              <div className="console-bottom">
+                <span>{t.hero.visualFooter}</span>
+                <span className="console-status"><Check size={12} /> {isArabic ? 'جاهز' : 'OPERATIONAL'}</span>
+              </div>
             </div>
           </div>
-          <div className="container hero-bottom"><span>SCROLL TO EXPLORE</span><a href="#metrics" aria-label="Scroll to outcomes"><ArrowDown size={17}/></a><span className="hero-bottom-rule"/><span>01 / 05</span></div>
-        </section>
 
-        <section className="section-pad about-section" id="about">
-          <div className="container">
-            <article className="about-card">
-              <div className="about-mark">
-                <span className="section-index">{t.about.index}</span>
-                <div className="about-initials">WA<span>.</span></div>
-                <span className="about-side-note">{isArabic?'من الفكرة إلى التنفيذ':'FROM IDEA TO IMPLEMENTATION'}</span>
-              </div>
-              <div className="about-copy">
-                <h2>{t.about.title}</h2>
-                <p className="about-lead">{t.about.lead}</p>
-                <p>{t.about.detail}</p>
-                <p>{t.about.close}</p>
-                <div className="about-tags">{t.about.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-              </div>
-            </article>
+          <div className="stage-bottomline">
+            <span>{isArabic ? 'مهندس Backend · اليمن' : 'BACKEND ENGINEER · YEMEN'}</span>
+            <a href="#work"><ArrowDown size={15} /> {isArabic ? 'استكشف الأعمال' : 'SCROLL TO EXPLORE'}</a>
+            <span className="stage-scroll-track"><i /></span>
+            <span>01 — 08</span>
           </div>
         </section>
 
-        <section className="metrics-section" id="metrics">
-          <div className="container">
-            <div className="metrics-heading">
-              <div><span className="section-index">{t.metrics.label}</span><h2>{t.metrics.title}</h2></div>
-              <p>{t.metrics.note}</p>
+        <section className="workspace-section section-wrap" id="work" data-spy>
+          <div className="section-kicker reveal">
+            <span className="kicker-index">01</span>
+            <span>{isArabic ? 'مكتبة المشاريع' : 'PROJECT LIBRARY'}</span>
+            <span className="kicker-rule" />
+            <span className="kicker-muted">{isArabic ? 'اختر مشروعًا لاستكشافه' : 'SELECT A PROJECT TO EXPLORE'}</span>
+          </div>
+
+          <div className="section-title-row reveal">
+            <div>
+              <span className="micro-label">{isArabic ? 'أعمال مختارة · 2026' : 'SELECTED WORK · 2026'}</span>
+              <h2>{t.work.title}</h2>
             </div>
-            <div className="metrics-grid">{t.metrics.items.map((metric,index)=><div className="metric" key={metric.label}>
-              <span className="metric-number">{metric.value}</span><span className="metric-label">{metric.label}</span><span className="metric-index">0{index+1}</span>
-            </div>)}</div>
+            <p>{t.work.intro}</p>
+          </div>
+
+          <div className="project-workspace reveal" onKeyDown={handleProjectKeys}>
+            <div className="project-dock" role="group" aria-label={isArabic ? 'اختيار المشروع' : 'Project selector'}>
+              {projects.map((project, index) => (
+                <button
+                  className={activeProjectIndex === index ? 'project-tile is-selected' : 'project-tile'}
+                  type="button"
+                  key={project.number}
+                  onClick={() => setActiveProjectIndex(index)}
+                  aria-pressed={activeProjectIndex === index}
+                >
+                  <span className="tile-meta"><b>{project.number}</b><i>{activeProjectIndex === index ? 'SELECTED' : 'PROJECT'}</i></span>
+                  <span className={'tile-art tile-art-' + (index + 1)} aria-hidden="true">
+                    <span className="art-grid" />
+                    <span className="art-orbit" />
+                    <span className="art-orbit art-orbit-small" />
+                    <span className="art-window">
+                      {index === 0 ? <Gauge size={36} /> : index === 1 ? <Workflow size={36} /> : index === 2 ? <ShieldCheck size={36} /> : <BookOpen size={36} />}
+                    </span>
+                    <span className="art-code">{index === 0 ? 'PERF / 95%' : index === 1 ? 'WORKER / JOB' : index === 2 ? 'AUTH / JWT' : 'BYAN / MOBILE'}</span>
+                    <span className="art-sheen" />
+                  </span>
+                  <span className="tile-title">{project.title}</span>
+                  <span className="tile-foot"><span>{project.tag}</span><ArrowUpRight size={14} /></span>
+                </button>
+              ))}
+            </div>
+
+            <div className="project-detail-panel" aria-live="polite">
+              <div className="detail-panel-top">
+                <span className="detail-panel-index">{isArabic ? 'المشروع المحدد' : 'NOW SELECTED'}</span>
+                <span className="detail-panel-period">{activeProject.period}</span>
+              </div>
+              <div className="selected-project-heading">
+                <span className="selected-project-number">/{activeProject.number}</span>
+                <div>
+                  <span className="project-tagline">{activeProject.tag}</span>
+                  <h3>{activeProject.title}</h3>
+                  <p>{activeProject.summary}</p>
+                </div>
+              </div>
+              <div className="selected-project-facts">
+                <div>
+                  <span className="fact-label"><span>01</span> {t.work.challenge}</span>
+                  <p>{activeProject.challenge}</p>
+                </div>
+                <div>
+                  <span className="fact-label"><span>02</span> {t.work.approach}</span>
+                  <p>{activeProject.approach}</p>
+                </div>
+                <div className="fact-result">
+                  <span className="fact-label"><span>03</span> {t.work.outcome}</span>
+                  <p>{activeProject.outcome}</p>
+                </div>
+              </div>
+              <div className="detail-panel-bottom">
+                <div className="selected-stack">
+                  <span className="stack-caption">{isArabic ? 'التقنيات المستخدمة' : 'TECH STACK'}</span>
+                  <div className="tech-chips">
+                    {activeProject.stack.map((tech) => <span key={tech} data-tech={tech}>{tech}</span>)}
+                  </div>
+                </div>
+                <div className="selected-project-action">
+                  <strong>{activeProject.highlight}</strong>
+                  {'link' in activeProject && activeProject.link ? (
+                    <a href={activeProject.link} target="_blank" rel="noreferrer">
+                      {activeProject.linkLabel}<ExternalLink size={14} />
+                    </a>
+                  ) : (
+                    <a href="#contact">{isArabic ? 'ناقش مشروعًا مشابهًا' : 'Discuss similar work'}<ArrowUpRight size={14} /></a>
+                  )}
+                </div>
+              </div>
+              <div className="project-controls">
+                <span>{isArabic ? 'استخدم الأسهم للتنقل بين المشاريع' : 'USE ARROW KEYS TO BROWSE PROJECTS'}</span>
+                <div>
+                  <button type="button" onClick={() => moveProject(isArabic ? 1 : -1)} aria-label={isArabic ? 'المشروع السابق' : 'Previous project'}><ArrowLeft size={16} /></button>
+                  <span>{String(activeProjectIndex + 1).padStart(2, '0')} <i>/</i> {String(projects.length).padStart(2, '0')}</span>
+                  <button type="button" onClick={() => moveProject(isArabic ? -1 : 1)} aria-label={isArabic ? 'المشروع التالي' : 'Next project'}><ArrowRight size={16} /></button>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="section-pad work-section" id="work">
-          <div className="container">
-            <div className="section-heading"><div><span className="section-index">{t.work.index}</span><h2>{t.work.title}</h2></div><p>{t.work.intro}</p></div>
-            <div className="projects-grid">{t.work.projects.map((project,index)=><article className={index===0?'project-card project-featured':'project-card'} key={project.number}>
-              <div className="project-topline"><span className="project-number">{project.number}</span><span className="project-period">{project.period}</span></div>
-              <div className="project-heading"><span className="project-tag">{project.tag}</span><h3>{project.title}</h3><p>{project.summary}</p></div>
-              <div className="project-detail">
-                <div><span className="detail-label">{t.work.challenge}</span><p>{project.challenge}</p></div>
-                <div><span className="detail-label">{t.work.approach}</span><p>{project.approach}</p></div>
-                <div className="project-outcome"><span className="detail-label">{t.work.outcome}</span><p>{project.outcome}</p></div>
+        <section className="metrics-band section-wrap reveal" id="metrics">
+          <div className="metrics-band-heading">
+            <span className="micro-label">{t.metrics.label}</span>
+            <h2>{t.metrics.title}</h2>
+            <p>{t.metrics.note}</p>
+          </div>
+          <div className="metrics-data">
+            {t.metrics.items.map((metric, index) => (
+              <div className="metric-unit" key={metric.label}>
+                <span className="metric-unit-index">0{index + 1}</span>
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
               </div>
-              <div className="project-bottom">
-                <div className="tech-list">{project.stack.map(tech=><span key={tech} data-tech={tech}>{tech}</span>)}</div>
-                <div className="project-end"><strong>{project.highlight}</strong>{'link' in project && project.link && <a href={project.link} target="_blank" rel="noreferrer">{project.linkLabel}<ExternalLink size={14}/></a>}</div>
-              </div>
-            </article>)}</div>
+            ))}
           </div>
         </section>
 
-        <section className="section-pad experience-section" id="experience">
-          <div className="container">
-            <div className="section-heading"><div><span className="section-index">{t.experience.index}</span><h2>{t.experience.title}</h2></div><p>{t.experience.intro}</p></div>
-            <div className="timeline">{t.experience.items.map((item,index)=><article className="timeline-item" key={item.title}>
-              <div className="timeline-date"><span>{item.date}</span><i/></div>
-              <div className="timeline-content"><div className="timeline-kind">{item.kind}</div><h3>{item.title}</h3><strong>{item.organization}</strong><p>{item.description}</p><span className="timeline-count">0{index+1}</span></div>
-            </article>)}</div>
+        <section className="experience-section section-wrap" id="experience" data-spy>
+          <div className="section-kicker reveal">
+            <span className="kicker-index">02</span>
+            <span>{isArabic ? 'الخبرة والتعليم' : 'EXPERIENCE & EDUCATION'}</span>
+            <span className="kicker-rule" />
+            <span className="kicker-muted">{isArabic ? 'محطات مهنية' : 'CAREER TIMELINE'}</span>
+          </div>
+          <div className="section-title-row reveal">
+            <div><span className="micro-label">{t.experience.index}</span><h2>{t.experience.title}</h2></div>
+            <p>{t.experience.intro}</p>
+          </div>
+          <div className="timeline-grid">
+            {t.experience.items.map((item, index) => (
+              <article className="timeline-card reveal" key={item.title}>
+                <div className="timeline-card-top"><span>0{index + 1}</span><i /></div>
+                <span className="timeline-date">{item.date}</span>
+                <span className="timeline-kind">{item.kind}</span>
+                <h3>{item.title}</h3>
+                <strong>{item.organization}</strong>
+                <p>{item.description}</p>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="section-pad oss-section" id="open-source">
-          <div className="container">
-            <div className="section-heading"><div><span className="section-index">{t.openSource.index}</span><h2>{t.openSource.title}</h2></div><p>{t.openSource.intro}</p></div>
-            <article className="oss-card">
-              <div className="oss-header">
-                <div className="oss-brand"><span className="oss-symbol"><GitPullRequest size={24}/></span><div><span className="oss-category">{t.openSource.category}</span><h3>{t.openSource.project}</h3></div></div>
-                <span className="oss-status"><i/>{t.openSource.status}</span>
-              </div>
+        <section className="opensource-section section-wrap" id="open-source" data-spy>
+          <div className="section-kicker reveal">
+            <span className="kicker-index">03</span>
+            <span>OPEN SOURCE</span>
+            <span className="kicker-rule" />
+            <span className="kicker-muted">COMMUNITY CONTRIBUTIONS</span>
+          </div>
+          <div className="section-title-row reveal">
+            <div><span className="micro-label">{t.openSource.index}</span><h2>{t.openSource.title}</h2></div>
+            <p>{t.openSource.intro}</p>
+          </div>
+          <article className="oss-console reveal">
+            <div className="oss-console-top">
+              <div className="oss-project-brand"><span><GitPullRequest size={22} /></span><div><small>{t.openSource.category}</small><h3>{t.openSource.project}</h3></div></div>
+              <span className="oss-status"><i />{t.openSource.status}</span>
+            </div>
+            <div className="oss-pr-title">
+              <span className="micro-label">PULL REQUEST #6368</span>
               <h4>{t.openSource.prTitle}</h4>
-              <div className="oss-issue"><span>{t.openSource.issueLabel}</span><p>{t.openSource.issueText}</p></div>
-              <div className="before-after">
-                <div className="before-panel"><span className="detail-label">{t.openSource.beforeTitle}</span><p>{t.openSource.beforeText}</p></div>
-                <div className="after-panel"><span className="detail-label">{t.openSource.afterTitle}</span><p>{t.openSource.afterText}</p></div>
-              </div>
-              <div className="oss-verification"><Check size={16}/><span>{t.openSource.verification}</span></div>
-              <div className="oss-footer"><span>{t.openSource.caveat}</span><div className="oss-links">
-                <a href={t.openSource.issueLink} target="_blank" rel="noreferrer">{isArabic?'المشكلة':'Issue'}<ExternalLink size={13}/></a>
-                <a className="button button-primary" href={t.openSource.prLink} target="_blank" rel="noreferrer">{t.openSource.cta}<ArrowUpRight size={15}/></a>
-              </div></div>
-            </article>
-          </div>
-        </section>
-
-        <section className="section-pad skills-section" id="skills">
-          <div className="container">
-            <div className="section-heading"><div><span className="section-index">{t.skills.index}</span><h2>{t.skills.title}</h2></div><p>{t.skills.intro}</p></div>
-            <div className="skills-grid">{t.skills.groups.map((group,index)=><article className="skill-group" key={group.title}>
-              <span className="skill-group-number">0{index+1}</span><h3>{group.title}</h3><div className="tech-list">{group.items.map(item=><span key={item} data-tech={item}>{item}</span>)}</div>
-            </article>)}</div>
-            <p className="cloud-note"><Server size={15}/>{t.skills.cloud}</p>
-          </div>
-        </section>
-
-        <section className="section-pad services-section" id="services">
-          <div className="container">
-            <div className="section-heading"><div><span className="section-index">{t.services.index}</span><h2>{t.services.title}</h2></div><p>{t.services.intro}</p></div>
-            <div className="services-grid">{t.services.items.map((service,index)=>{const Icon=serviceIcons[index];return <article className="service-card" key={service.title}>
-              <div className="service-card-top"><span>{serviceNumbers[index]}</span><Icon size={21} strokeWidth={1.7}/></div><h3>{service.title}</h3><p>{service.text}</p>
-            </article>;})}</div>
-            <p className="service-note"><MessageCircle size={17}/>{t.services.note}</p>
-          </div>
-        </section>
-
-        <section className="section-pad contact-section" id="contact">
-          <div className="container contact-grid">
-            <div className="contact-copy">
-              <span className="section-index">{t.contact.index}</span><h2>{t.contact.title}</h2><p>{t.contact.intro}</p>
-              <div className="contact-direct"><span>{t.contact.emailTitle}</span><a href={'mailto:'+emailAddress+'?subject='+encodeURIComponent(isArabic?'رسالة جديدة من الموقع الشخصي':'Hello Waleed')} aria-label={isArabic?'إرسال رسالة إلى بريدي':'Send me an email'}>{emailAddress}<ArrowUpRight size={15}/></a><small>{t.contact.emailText}</small></div>
-              <div className="social-links">
-                <a href={githubUrl} target="_blank" rel="noreferrer"><Code2 size={17}/>{t.misc.github}<ExternalLink size={13}/></a>
+            </div>
+            <div className="oss-problem"><span className="fact-label"><span>!</span> {t.openSource.issueLabel}</span><p>{t.openSource.issueText}</p></div>
+            <div className="oss-before-after">
+              <div><span className="fact-label">{t.openSource.beforeTitle}</span><p>{t.openSource.beforeText}</p></div>
+              <div><span className="fact-label">{t.openSource.afterTitle}</span><p>{t.openSource.afterText}</p></div>
+            </div>
+            <div className="oss-console-bottom">
+              <span><Check size={15} /> {t.openSource.verification}</span>
+              <span>{t.openSource.caveat}</span>
+              <div className="oss-actions">
+                <a href={t.openSource.issueLink} target="_blank" rel="noreferrer">{isArabic ? 'عرض المشكلة' : 'View issue'}<ExternalLink size={13} /></a>
+                <a className="action-primary action-compact" href={t.openSource.prLink} target="_blank" rel="noreferrer">{t.openSource.cta}<ArrowUpRight size={15} /></a>
               </div>
             </div>
-            <form className="contact-form" onSubmit={submitContact}>
-              <h3>{t.contact.formTitle}</h3>
-              <div className="form-row">
-                <label><span>{t.contact.name}</span><input autoComplete="name" name="name" value={form.name} onChange={event=>setForm({...form,name:event.target.value})} required/></label>
-                <label><span>{t.contact.email}</span><input autoComplete="email" name="email" type="email" value={form.email} onChange={event=>setForm({...form,email:event.target.value})} required/></label>
+          </article>
+        </section>
+
+        <section className="skills-section section-wrap reveal" id="skills">
+          <div className="section-kicker">
+            <span className="kicker-index">04</span>
+            <span>{isArabic ? 'مجموعة الأدوات' : 'TECH STACK'}</span>
+            <span className="kicker-rule" />
+            <span className="kicker-muted">{isArabic ? 'تقنيات أستخدمها' : 'TOOLS I WORK WITH'}</span>
+          </div>
+          <div className="section-title-row">
+            <div><span className="micro-label">{t.skills.index}</span><h2>{t.skills.title}</h2></div>
+            <p>{t.skills.intro}</p>
+          </div>
+          <div className="skills-matrix">
+            {t.skills.groups.map((group, index) => (
+              <article className="skill-module" key={group.title}>
+                <div className="skill-module-top"><span>MODULE 0{index + 1}</span><Layers3 size={17} /></div>
+                <h3>{group.title}</h3>
+                <div className="tech-chips">{group.items.map((item) => <span key={item} data-tech={item}>{item}</span>)}</div>
+              </article>
+            ))}
+          </div>
+          <p className="cloud-note"><Server size={15} />{t.skills.cloud}</p>
+        </section>
+
+        <section className="about-section section-wrap" id="about" data-spy>
+          <div className="section-kicker reveal">
+            <span className="kicker-index">05</span>
+            <span>{isArabic ? 'من خلف الأنظمة' : 'THE PERSON BEHIND THE SYSTEMS'}</span>
+            <span className="kicker-rule" />
+            <span className="kicker-muted">A LITTLE ABOUT ME</span>
+          </div>
+          <div className="about-console reveal">
+            <div className="about-monogram"><span>WA</span><i>.</i><div className="monogram-orbit" /><small>{isArabic ? 'من الفكرة إلى التنفيذ' : 'FROM IDEA TO IMPLEMENTATION'}</small></div>
+            <div className="about-copy">
+              <span className="micro-label">{t.about.index}</span>
+              <h2>{t.about.title}</h2>
+              <p className="about-lead">{t.about.lead}</p>
+              <p>{t.about.detail}</p>
+              <p>{t.about.close}</p>
+              <div className="about-tags">{t.about.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            </div>
+          </div>
+        </section>
+
+        <section className="services-section section-wrap" id="services" data-spy>
+          <div className="section-kicker reveal">
+            <span className="kicker-index">06</span>
+            <span>{isArabic ? 'مجالات المساعدة' : 'HOW I CAN HELP'}</span>
+            <span className="kicker-rule" />
+            <span className="kicker-muted">FOCUSED ENGINEERING</span>
+          </div>
+          <div className="section-title-row reveal">
+            <div><span className="micro-label">{t.services.index}</span><h2>{t.services.title}</h2></div>
+            <p>{t.services.intro}</p>
+          </div>
+          <div className="services-grid">
+            {t.services.items.map((service, index) => {
+              const Icon = serviceIcons[index];
+              return (
+                <article className="service-module reveal" key={service.title}>
+                  <div className="service-module-top"><span>0{index + 1}</span><Icon size={21} /></div>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                  <ArrowUpRight className="service-module-arrow" size={18} />
+                </article>
+              );
+            })}
+          </div>
+          <p className="service-note reveal"><MessageCircle size={16} />{t.services.note}</p>
+        </section>
+
+        <section className="contact-section section-wrap" id="contact" data-spy>
+          <div className="section-kicker reveal">
+            <span className="kicker-index">07</span>
+            <span>{isArabic ? 'ابدأ محادثة' : 'START A CONVERSATION'}</span>
+            <span className="kicker-rule" />
+            <span className="kicker-muted">OPEN CHANNEL</span>
+          </div>
+          <div className="contact-grid">
+            <div className="contact-copy reveal">
+              <span className="micro-label">{t.contact.index}</span>
+              <h2>{t.contact.title}</h2>
+              <p>{t.contact.intro}</p>
+              <div className="contact-channel">
+                <span>{t.contact.emailTitle}</span>
+                <a href={'mailto:' + emailAddress + '?subject=' + encodeURIComponent(isArabic ? 'رسالة جديدة من الموقع الشخصي' : 'Hello Waleed')}>
+                  <Mail size={17} />{emailAddress}<ArrowUpRight size={15} />
+                </a>
+                <small>{t.contact.emailText}</small>
               </div>
-              <label><span>{t.contact.topic}</span><select name="topic" value={form.topic} onChange={event=>setForm({...form,topic:event.target.value})} required>
-                <option value="" disabled>{isArabic?'اختر نوع الطلب':'Select a topic'}</option>
-                {t.contact.topicOptions.map(option=><option key={option} value={option}>{option}</option>)}
+              <div className="social-links">
+                <a href={githubUrl} target="_blank" rel="noreferrer"><Code2 size={16} />{t.misc.github}<ExternalLink size={13} /></a>
+                <a href="https://github.com/vendurehq/vendure/pull/6368" target="_blank" rel="noreferrer"><GitPullRequest size={16} />{isArabic ? 'مساهمتي في Vendure' : 'Vendure contribution'}<ExternalLink size={13} /></a>
+              </div>
+            </div>
+
+            <form className="contact-form reveal" onSubmit={submitContact}>
+              <div className="form-heading"><span><Terminal size={16} /></span><div><span className="micro-label">NEW MESSAGE</span><h3>{t.contact.formTitle}</h3></div></div>
+              <div className="form-row">
+                <label><span>{t.contact.name}</span><input autoComplete="name" name="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></label>
+                <label><span>{t.contact.email}</span><input autoComplete="email" name="email" type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} required /></label>
+              </div>
+              <label><span>{t.contact.topic}</span><select name="topic" value={form.topic} onChange={(event) => setForm({ ...form, topic: event.target.value })} required>
+                <option value="" disabled>{isArabic ? 'اختر نوع الطلب' : 'Select a topic'}</option>
+                {t.contact.topicOptions.map((option) => <option key={option} value={option}>{option}</option>)}
               </select></label>
-              <label><span>{t.contact.details}</span><textarea name="details" rows={5} value={form.details} onChange={event=>setForm({...form,details:event.target.value})} placeholder={t.contact.placeholder} required/></label>
-              <button className="button button-primary form-submit" type="submit">{t.contact.send}<ArrowUpRight size={17}/></button>
-              {contactStatus==='opened' && <p className="form-feedback opened" role="status">{t.contact.opened}</p>}
-              <p className="form-note"><FileText size={14}/>{t.contact.formNote}</p>
+              <label><span>{t.contact.details}</span><textarea name="details" rows={5} value={form.details} onChange={(event) => setForm({ ...form, details: event.target.value })} placeholder={t.contact.placeholder} required /></label>
+              <button className="action-primary form-submit" type="submit">{t.contact.send}<ArrowUpRight size={16} /></button>
+              {contactStatus === 'opened' && <p className="form-feedback" role="status">{t.contact.opened}</p>}
+              <p className="form-note"><FileText size={14} />{t.contact.formNote}</p>
             </form>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer"><div className="container footer-inner">
-        <a className="brand footer-brand" href="#top"><span className="brand-mark">WA<span>.</span></span><span className="brand-copy"><strong>Waleed Alodiny</strong><small>BACKEND ENGINEER</small></span></a>
-        <span className="footer-note">{t.contact.footerNote}</span><a className="back-top" href="#top">{t.misc.top}<ArrowUpRight size={15}/></a>
-        <span className="copyright">© {new Date().getFullYear()} Waleed Khaled Alodiny</span>
-      </div></footer>
+      <footer className="site-footer">
+        <div className="footer-main">
+          <a className="brand-lockup" href="#top">
+            <span className="brand-emblem">W<span>.</span></span>
+            <span className="brand-identity"><strong>WALEED ALODINY</strong><small>BACKEND ENGINEER <i /> SYSTEM BUILDER</small></span>
+          </a>
+          <span className="footer-message">{t.contact.footerNote}</span>
+          <a className="footer-top" href="#top">{t.misc.top}<ArrowUpRight size={15} /></a>
+        </div>
+        <div className="footer-meta"><span>© {new Date().getFullYear()} Waleed Khaled Alodiny</span><span>DESIGNED TO BUILD · ENGINEERED TO LAST</span><span>YEMEN / WORLDWIDE</span></div>
+      </footer>
+
+      <aside className="side-rail" aria-label={isArabic ? 'اختصارات التنقل' : 'Quick navigation'}>
+        {[{ href: '#top', label: 'Home', Icon: Home }, { href: '#work', label: 'Work', Icon: BriefcaseBusiness }, { href: '#experience', label: 'Experience', Icon: GraduationCap }, { href: '#open-source', label: 'Open source', Icon: GitPullRequest }, { href: '#contact', label: 'Contact', Icon: Mail }].map(({ href, label, Icon }) => (
+          <a className={activeSection === href.slice(1) ? 'rail-link is-active' : 'rail-link'} href={href} key={href} aria-label={label} title={label}>
+            <Icon size={17} />
+          </a>
+        ))}
+        <span className="rail-divider" />
+        <span className="rail-caption">WA / 26</span>
+      </aside>
     </div>
   );
 }
+
 
 export default App;
