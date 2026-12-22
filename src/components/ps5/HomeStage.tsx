@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type TouchEvent, useRef } from 'react';
+import { type KeyboardEvent, type TouchEvent, useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowDown,
@@ -51,6 +51,17 @@ export function HomeStage({
   const activeProject = projects[activeProjectIndex] ?? projects[0];
   const ActiveProjectIcon = iconMap[activeProject.iconKey];
   const touchStartX = useRef<number | null>(null);
+  const dockRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const dock = dockRef.current;
+    if (!dock) return;
+    const selected = dock.children[activeProjectIndex] as HTMLElement | undefined;
+    if (!selected) return;
+    if (dock.scrollWidth > dock.clientWidth + 4) {
+      selected.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [activeProjectIndex, prefersReduced]);
 
   const handleDockKeys = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'ArrowRight') {
@@ -272,7 +283,7 @@ export function HomeStage({
           </div>
         </div>
 
-        <div className="project-dock" role="group" aria-label={isArabic ? 'اختيار المشروع' : 'Project selector'}>
+        <div className="project-dock" ref={dockRef} role="group" aria-label={isArabic ? 'اختيار المشروع' : 'Project selector'}>
           {projects.map((project, index) => (
             <ProjectTile
               key={project.id}
