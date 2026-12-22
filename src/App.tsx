@@ -4,10 +4,15 @@ import {
   BookOpen, Check, Code2, Command, Cpu, Database, Download, ExternalLink,
   FileText, Gauge, GitPullRequest, Globe, GraduationCap, Home,
   Layers3, Mail, Menu, MessageCircle, Network, Server, ShieldCheck,
-  Terminal, Workflow, X, Zap,
+  Terminal, Workflow, X,
 } from 'lucide-react';
 
 type Language = 'en' | 'ar';
+
+const serviceIcons = [Code2, ShieldCheck, Workflow, Gauge];
+const emailAddress = 'eng.waleed.alodiny@gmail.com';
+const githubUrl = 'https://github.com/EngWaleed999';
+const cvReleaseUrl = import.meta.env.VITE_CV_RELEASE_URL?.trim() || 'https://github.com/EngWaleed999/Portfolios-/releases/latest/download/waleed_Alodiny_Backend_v3.pdf';
 
 const copy = {
   en: {
