@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness,
-  Bell, BookOpen, Check, Code2, Command, Cpu, Database, Download, ExternalLink,
+  BookOpen, Check, Code2, Command, Cpu, Database, Download, ExternalLink,
   FileText, Gauge, GitPullRequest, Globe, GraduationCap, Home,
   Layers3, Mail, Menu, MessageCircle, Network, Server, Settings, ShieldCheck,
   Terminal, Workflow, X,
@@ -16,7 +16,7 @@ const cvReleaseUrl = import.meta.env.VITE_CV_RELEASE_URL?.trim() || 'https://git
 
 const copy = {
   en: {
-    nav: [{label:'About',href:'#about'},{label:'Work',href:'#work'},{label:'Experience',href:'#experience'},{label:'Open source',href:'#open-source'},{label:'Services',href:'#services'},{label:'Contact',href:'#contact'}],
+    nav: [{label:'About',href:'#about'},{label:'Work',href:'#work'},{label:'Experience',href:'#experience'},{label:'Open source',href:'#open-source'},{label:'Skills',href:'#skills'},{label:'Services',href:'#services'},{label:'Contact',href:'#contact'}],
     hero: {
       eyebrow:'BACKEND ENGINEERING · PRACTICAL PROBLEM SOLVING',
       titleStart:'I build backend systems',
@@ -102,7 +102,7 @@ const copy = {
     misc:{github:'GitHub profile',email:'Email',loading:'Opening CV release…',downloadError:'The CV download is temporarily unavailable. Please contact me by email.',top:'Back to top'},
   },
   ar:{
-    nav:[{label:'من أنا',href:'#about'},{label:'أعمالي',href:'#work'},{label:'خبرتي',href:'#experience'},{label:'مساهمات مفتوحة',href:'#open-source'},{label:'الخدمات',href:'#services'},{label:'تواصل',href:'#contact'}],
+    nav:[{label:'من أنا',href:'#about'},{label:'أعمالي',href:'#work'},{label:'خبرتي',href:'#experience'},{label:'مساهمات مفتوحة',href:'#open-source'},{label:'المهارات',href:'#skills'},{label:'الخدمات',href:'#services'},{label:'تواصل',href:'#contact'}],
     hero:{
       eyebrow:'Backend · حلول عملية لمشاكل حقيقية',
       titleStart:'أبني أنظمة Backend',titleAccent:'تخدم الناس وتتحمل الشغل.',
@@ -321,9 +321,9 @@ function App() {
             ))}
           </nav>
 
-          <div className="control-center-shortcuts" aria-label={isArabic ? 'اختصارات النظام' : 'System shortcuts'}>
-            <button type="button" aria-label={isArabic ? 'التنبيهات' : 'Notifications'} title={isArabic ? 'التنبيهات' : 'Notifications'}><Bell size={16} /></button>
-            <button type="button" aria-label={isArabic ? 'إعدادات' : 'Settings'} title={isArabic ? 'Settings' : 'Settings'}><Settings size={16} /></button>
+          <div className="control-center-shortcuts" aria-label={isArabic ? 'اختصارات سريعة' : 'Quick shortcuts'}>
+            <a href={githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Code2 size={16} /></a>
+            <button type="button" onClick={downloadCv} aria-label={isArabic ? 'تنزيل السيرة الذاتية' : 'Download CV'} title={isArabic ? 'تنزيل السيرة الذاتية' : 'Download CV'}><Download size={16} /></button>
           </div>
 
           <div className="topbar-actions">
@@ -755,7 +755,7 @@ function App() {
       </footer>
 
       <aside className="side-rail" aria-label={isArabic ? 'اختصارات التنقل' : 'Quick navigation'}>
-        {[{ href: '#top', label: 'Home', Icon: Home }, { href: '#work', label: 'Work', Icon: BriefcaseBusiness }, { href: '#experience', label: 'Experience', Icon: GraduationCap }, { href: '#open-source', label: 'Open source', Icon: GitPullRequest }, { href: '#contact', label: 'Contact', Icon: Mail }].map(({ href, label, Icon }) => (
+        {[{ href: '#top', label: 'Home', Icon: Home }, { href: '#work', label: 'Work', Icon: BriefcaseBusiness }, { href: '#experience', label: 'Experience', Icon: GraduationCap }, { href: '#open-source', label: 'Open source', Icon: GitPullRequest }, { href: '#skills', label: 'Skills', Icon: Layers3 }, { href: '#contact', label: 'Contact', Icon: Mail }].map(({ href, label, Icon }) => (
           <a className={activeSection === href.slice(1) ? 'rail-link is-active' : 'rail-link'} href={href} key={href} aria-label={label} title={label}>
             <Icon size={17} />
           </a>
