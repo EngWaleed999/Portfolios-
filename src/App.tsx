@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness,
-  BookOpen, Check, Code2, Command, Cpu, Database, Download, ExternalLink,
+  BookOpen, Check, Code2, Command, Download, ExternalLink,
   FileText, Gauge, GitPullRequest, Globe, GraduationCap, Home,
-  Layers3, Mail, Menu, MessageCircle, Network, Server, ShieldCheck,
+  Layers3, Mail, Menu, MessageCircle, Server, ShieldCheck,
   Terminal, Workflow, X,
 } from 'lucide-react';
 
