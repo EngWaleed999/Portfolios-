@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness,
-  BookOpen, Check, Code2, Command, Cpu, Database, Download, ExternalLink,
+  Bell, BookOpen, Check, Code2, Command, Cpu, Database, Download, ExternalLink,
   FileText, Gauge, GitPullRequest, Globe, GraduationCap, Home,
-  Layers3, Mail, Menu, MessageCircle, Network, Server, ShieldCheck,
+  Layers3, Mail, Menu, MessageCircle, Network, Server, Settings, ShieldCheck, UserRound,
   Terminal, Workflow, X,
 } from 'lucide-react';
 
@@ -321,6 +321,11 @@ function App() {
             ))}
           </nav>
 
+          <div className="control-center-shortcuts" aria-label={isArabic ? 'اختصارات النظام' : 'System shortcuts'}>
+            <button type="button" aria-label={isArabic ? 'التنبيهات' : 'Notifications'} title={isArabic ? 'التنبيهات' : 'Notifications'}><Bell size={16} /></button>
+            <button type="button" aria-label={isArabic ? 'إعدادات' : 'Settings'} title={isArabic ? 'Settings' : 'Settings'}><Settings size={16} /></button>
+          </div>
+
           <div className="topbar-actions">
             <span className="online-indicator" title={isArabic ? 'متاح للفرص' : 'Available for opportunities'}>
               <i />
@@ -363,10 +368,10 @@ function App() {
       </header>
 
       <main>
-        <section className="home-stage" id="top" data-spy>
+        <section className="home-stage ps-home" id="top" data-spy>
           <div className="stage-topline">
-            <span><i className="live-pulse" /> {isArabic ? 'مساحة العمل الشخصية' : 'PERSONAL WORKSPACE'}</span>
-            <span className="stage-version">PORTFOLIO SYSTEM <b>v 2.0</b></span>
+            <span><i className="live-pulse" /> {isArabic ? 'أهلًا بعودتك، وليد' : 'WELCOME BACK, WALEED'}</span>
+            <span className="stage-version">{isArabic ? 'المحطة الرئيسية' : 'MAIN MENU'} <b>· 2026</b></span>
           </div>
 
           <div className="stage-layout">
@@ -458,6 +463,10 @@ function App() {
           </div>
 
           <div className="project-workspace reveal" onKeyDown={handleProjectKeys}>
+            <div className="dock-heading">
+              <div><span className="dock-eyebrow">{isArabic ? 'تابع من حيث توقفت' : 'PICK UP WHERE I LEFT OFF'}</span><strong>{isArabic ? 'مشاريعي' : 'MY PROJECTS'}</strong></div>
+              <span className="dock-count">{String(projects.length).padStart(2, '0')} {isArabic ? 'مشاريع' : 'PROJECTS'} <i>·</i> 2026</span>
+            </div>
             <div className="project-dock" role="group" aria-label={isArabic ? 'اختيار المشروع' : 'Project selector'}>
               {projects.map((project, index) => (
                 <button
@@ -486,7 +495,7 @@ function App() {
 
             <div className="project-detail-panel" aria-live="polite">
               <div className="detail-panel-top">
-                <span className="detail-panel-index">{isArabic ? 'المشروع المحدد' : 'NOW SELECTED'}</span>
+                <span className="detail-panel-index"><i className="selected-pulse" /> {isArabic ? 'تفاصيل المشروع' : 'PROJECT OVERVIEW'}</span>
                 <span className="detail-panel-period">{activeProject.period}</span>
               </div>
               <div className="selected-project-heading">
