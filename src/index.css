@@ -1113,7 +1113,7 @@ body {
 }
 .brand-identity strong { letter-spacing: .17em; }
 .control-center-shortcuts { display: flex; align-items: center; gap: 5px; }
-.control-center-shortcuts button {
+.control-center-shortcuts button, .control-center-shortcuts a {
   width: 34px;
   height: 34px;
   display: grid;
@@ -1125,7 +1125,7 @@ body {
   cursor: pointer;
   transition: .22s ease;
 }
-.control-center-shortcuts button:hover {
+.control-center-shortcuts button:hover, .control-center-shortcuts a:hover {
   color: #eaf4ff;
   border-color: rgba(107, 166, 255, .3);
   background: rgba(50, 112, 210, .13);
