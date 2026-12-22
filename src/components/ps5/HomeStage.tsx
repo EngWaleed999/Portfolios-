@@ -6,11 +6,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Command,
   Download,
   Gauge,
-  Maximize2,
+  Play,
   ShieldCheck,
+  Sparkles,
   Workflow,
 } from 'lucide-react';
 import type { Language, PortfolioLocale, ProjectIconKey } from '../../data/portfolioContent';
@@ -59,7 +59,11 @@ export function HomeStage({
     const selected = dock.children[activeProjectIndex] as HTMLElement | undefined;
     if (!selected) return;
     if (dock.scrollWidth > dock.clientWidth + 4) {
-      selected.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+      selected.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
     }
   }, [activeProjectIndex, prefersReduced]);
 
@@ -90,182 +94,87 @@ export function HomeStage({
     const delta = endX - touchStartX.current;
     touchStartX.current = null;
     if (Math.abs(delta) < 48) return;
-    const direction = delta < 0 ? (isArabic ? -1 : 1) : (isArabic ? 1 : -1);
+    const direction = delta < 0 ? (isArabic ? -1 : 1) : isArabic ? 1 : -1;
     onMoveProject(direction);
   };
 
   return (
-    <section className="home-stage ps-home" id="top" data-spy>
-      <div className="stage-topline">
-        <span>
-          <i className="live-pulse" />
-          {isArabic ? 'أهلًا بعودتك، وليد' : 'WELCOME BACK, WALEED'}
-        </span>
-        <span className="stage-version">
-          {isArabic ? 'واجهة النظام الرئيسية' : 'CONSOLE HOME'} <b>· 2026</b>
-        </span>
-      </div>
-
-      <div className="stage-layout">
+    <section
+      className="home-stage ps5-true-home"
+      id="top"
+      data-spy
+      onKeyDown={handleDockKeys}
+    >
+      {/* Full-bleed PS5 project backdrop */}
+      <AnimatePresence mode="wait">
         <motion.div
-          className="hero-copy"
-          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          key={activeProject.id + '-bg'}
+          className="ps5-stage-wallpaper"
+          aria-hidden="true"
+          initial={prefersReduced ? false : { opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={prefersReduced ? undefined : { opacity: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          style={{ background: activeProject.theme.cardBg }}
         >
-          <div className="hero-eyebrow">
-            <span className="eyebrow-symbol">
-              <Command size={15} />
-            </span>
-            <span>{locale.hero.eyebrow}</span>
-          </div>
-
-          <h1>
-            {isArabic ? 'وليد' : 'Waleed'}
-            <span className="hero-surname">{isArabic ? 'العديني.' : 'Alodiny.'}</span>
-            <span className="hero-role">{locale.hero.titleStart}</span>
-            <span className="hero-highlight">{locale.hero.titleAccent}</span>
-          </h1>
-
-          <p className="hero-intro">{locale.hero.description}</p>
-
-          <div className="hero-actions">
-            <MagneticButton as="a" className="action-primary" href="#work" strength={0.22}>
-              <span>{locale.hero.primary}</span>
-              <ArrowUpRight size={18} />
-            </MagneticButton>
-            <MagneticButton as="button" className="action-secondary" onClick={onDownloadCv} strength={0.18}>
-              <Download size={17} />
-              <span>{locale.hero.secondary}</span>
-            </MagneticButton>
-          </div>
-          {cvError && (
-            <p className="inline-error" role="alert">
-              {locale.misc.downloadError}
-            </p>
-          )}
-
-          <div className="hero-footnote">
-            <span className="footnote-icon">
-              <ShieldCheck size={17} />
-            </span>
-            <span>{locale.hero.note}</span>
-          </div>
-        </motion.div>
-
-        <div
-          className={'hero-console featured-console featured-console-' + (activeProjectIndex + 1)}
-          aria-label={locale.hero.visualLabel}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeProject.id}
-              className="featured-console-inner"
-              initial={prefersReduced ? false : { opacity: 0, scale: 0.98, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={prefersReduced ? undefined : { opacity: 0, scale: 0.985, y: -6 }}
-              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          <div className="ps5-wallpaper-grid" />
+          <div
+            className="ps5-wallpaper-glow"
+            style={{
+              background: `radial-gradient(circle at ${isArabic ? '24%' : '76%'} 42%, ${activeProject.theme.glow}, transparent 54%)`,
+            }}
+          />
+          <div className="ps5-wallpaper-emblem">
+            <div className="featured-wallpaper-orbit featured-wallpaper-orbit-a" />
+            <div className="featured-wallpaper-orbit featured-wallpaper-orbit-b" />
+            <div
+              className="ps5-emblem-core"
+              style={{
+                borderColor: activeProject.theme.accent,
+                boxShadow: `0 0 90px ${activeProject.theme.glow}`,
+              }}
             >
-              <div className="featured-visual" style={{ background: activeProject.theme.cardBg }}>
-                <div className="featured-wallpaper-grid" />
-                <div className="featured-wallpaper-orbit featured-wallpaper-orbit-a" />
-                <div className="featured-wallpaper-orbit featured-wallpaper-orbit-b" />
-                <div
-                  className="featured-project-icon"
-                  style={{
-                    borderColor: activeProject.theme.accent,
-                    boxShadow: `0 0 65px ${activeProject.theme.glow}, inset 0 1px rgba(255,255,255,.28)`,
-                  }}
-                >
-                  <ActiveProjectIcon size={58} strokeWidth={1.3} />
-                </div>
-                <span className="featured-art-index">PROJECT / {activeProject.number}</span>
-                <span className="featured-art-code">{activeProject.highlight}</span>
-                <span className="featured-art-shine" />
-              </div>
+              <ActiveProjectIcon size={76} strokeWidth={1.2} />
+            </div>
+          </div>
+          <div className="ps5-wallpaper-scrim" />
+        </motion.div>
+      </AnimatePresence>
 
-              <div className="featured-info">
-                <div className="featured-info-top">
-                  <span>
-                    <i style={{ background: activeProject.theme.secondary }} />
-                    {isArabic ? 'المشروع المحدد' : 'FOCUSED PROJECT'}
-                  </span>
-                  <span>
-                    {String(activeProjectIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-                  </span>
-                </div>
+      {/* Top PS5 Identity & Status Strip */}
+      <div className="ps5-top-strip">
+        <div className="ps5-player-pill">
+          <span className="live-pulse" />
+          <strong>{isArabic ? 'وليد العديني' : 'Waleed Alodiny'}</strong>
+          <span>·</span>
+          <span>{isArabic ? 'مهندس Backend' : 'Backend Engineer'}</span>
+        </div>
 
-                <span className="featured-project-tag">{activeProject.tag}</span>
-                <h2>{activeProject.title}</h2>
-                <p>{activeProject.summary}</p>
-
-                <motion.div
-                  className="featured-tech"
-                  initial={prefersReduced ? false : 'hidden'}
-                  animate="visible"
-                  variants={{
-                    hidden: {},
-                    visible: { transition: { staggerChildren: 0.045 } },
-                  }}
-                >
-                  {activeProject.stack.slice(0, 5).map((tech) => (
-                    <motion.span
-                      key={tech}
-                      variants={
-                        prefersReduced
-                          ? undefined
-                          : {
-                              hidden: { opacity: 0, y: 6, scale: 0.94 },
-                              visible: { opacity: 1, y: 0, scale: 1 },
-                            }
-                      }
-                      transition={{ duration: 0.24 }}
-                    >
-                      {tech}
-                    </motion.span>
-                  ))}
-                </motion.div>
-
-                <div className="featured-actions-row">
-                  <MagneticButton
-                    as="button"
-                    className="featured-launch-btn"
-                    onClick={() => onLaunchProject(activeProjectIndex)}
-                    strength={0.2}
-                  >
-                    <Maximize2 size={15} />
-                    <span>{isArabic ? 'فتح التفاصيل السينمائية' : 'Open cinematic view'}</span>
-                  </MagneticButton>
-                  <a href="#work" className="featured-details-link">
-                    <span>{isArabic ? 'أو استعرض بالأسفل' : 'Or scroll to details'}</span>
-                    <ArrowUpRight size={16} />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+        <div className="ps5-strip-actions">
+          <button type="button" className="ps5-mini-cv-btn" onClick={onDownloadCv}>
+            <Download size={15} />
+            <span>{locale.hero.secondary}</span>
+          </button>
+          <span className="ps5-hint-pill">
+            <Sparkles size={14} />
+            <span>{isArabic ? 'اختر مشروعاً ثم اضغط تشغيل' : 'Focus a tile & press Open'}</span>
+          </span>
         </div>
       </div>
+      {cvError && (
+        <p className="inline-error" role="alert">
+          {locale.misc.downloadError}
+        </p>
+      )}
 
-      <section
-        className="home-library"
-        aria-label={isArabic ? 'مكتبة المشاريع التفاعلية' : 'Interactive project dock'}
-        onKeyDown={handleDockKeys}
-      >
-        <div className="home-library-heading">
-          <div>
-            <span className="library-eyebrow">
-              {isArabic ? 'نظام التركيز · تنقل بالأسهم أو اللمس' : 'PS5 FOCUS DOCK · ARROWS OR SWIPE'}
-            </span>
-            <h2>{isArabic ? 'اختر مشروعًا للتركيز أو اضغط مرتين لفتح التفاصيل' : 'Focus a tile or press Launch for details'}</h2>
-          </div>
-
+      {/* PS5 Horizontal Game Tiles Shelf */}
+      <div className="ps5-shelf-section" aria-label={isArabic ? 'مكتبة المشاريع' : 'Project library'}>
+        <div className="ps5-shelf-header">
+          <span className="ps5-shelf-label">
+            {isArabic ? 'المشاريع والأعمال' : 'PORTFOLIO LIBRARY'} · {String(activeProjectIndex + 1).padStart(2, '0')} /{' '}
+            {String(projects.length).padStart(2, '0')}
+          </span>
           <div className="library-controls">
-            <span>
-              {String(projects.length).padStart(2, '0')} {isArabic ? 'مشاريع' : 'PROJECTS'}
-            </span>
             <button
               type="button"
               onClick={() => onMoveProject(isArabic ? 1 : -1)}
@@ -283,7 +192,12 @@ export function HomeStage({
           </div>
         </div>
 
-        <div className="project-dock" ref={dockRef} role="group" aria-label={isArabic ? 'اختيار المشروع' : 'Project selector'}>
+        <div
+          className="project-dock ps5-game-row"
+          ref={dockRef}
+          role="group"
+          aria-label={isArabic ? 'اختيار المشروع' : 'Project selector'}
+        >
           {projects.map((project, index) => (
             <ProjectTile
               key={project.id}
@@ -296,13 +210,89 @@ export function HomeStage({
             />
           ))}
         </div>
-      </section>
+      </div>
 
-      <div className="stage-bottomline">
-        <span>{isArabic ? 'مهندس Backend · أنظمة موزعة' : 'BACKEND ENGINEER · SYSTEM ARCHITECT'}</span>
+      {/* PS5 Bottom Hero Spotlight for the Focused Project */}
+      <div
+        className="ps5-spotlight-area"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeProject.id + '-spotlight'}
+            className="ps5-spotlight-content"
+            initial={prefersReduced ? false : { opacity: 0, x: isArabic ? 24 : -24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0, x: isArabic ? -18 : 18 }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="ps5-spotlight-meta">
+              <span
+                className="ps5-project-badge"
+                style={{ borderColor: activeProject.theme.accent, color: activeProject.theme.secondary }}
+              >
+                {activeProject.tag}
+              </span>
+              <span className="ps5-project-period">{activeProject.period}</span>
+              <span className="ps5-project-highlight">{activeProject.highlight}</span>
+            </div>
+
+            <h1 className="ps5-spotlight-title">{activeProject.title}</h1>
+            <p className="ps5-spotlight-desc">{activeProject.summary}</p>
+
+            <motion.div
+              className="ps5-spotlight-stack"
+              initial={prefersReduced ? false : 'hidden'}
+              animate="visible"
+              variants={{
+                hidden: {},
+                visible: { transition: { staggerChildren: 0.04 } },
+              }}
+            >
+              {activeProject.stack.slice(0, 6).map((tech) => (
+                <motion.span
+                  key={tech}
+                  variants={
+                    prefersReduced
+                      ? undefined
+                      : {
+                          hidden: { opacity: 0, y: 8, scale: 0.94 },
+                          visible: { opacity: 1, y: 0, scale: 1 },
+                        }
+                  }
+                >
+                  {tech}
+                </motion.span>
+              ))}
+            </motion.div>
+
+            <div className="ps5-spotlight-actions">
+              <MagneticButton
+                as="button"
+                className="action-primary ps5-play-btn"
+                onClick={() => onLaunchProject(activeProjectIndex)}
+                strength={0.22}
+              >
+                <Play size={17} fill="currentColor" />
+                <span>{isArabic ? 'عرض تفاصيل المشروع' : 'Open project'}</span>
+              </MagneticButton>
+
+              <MagneticButton as="a" className="action-secondary" href="#about" strength={0.18}>
+                <span>{isArabic ? 'من أنا' : 'About me'}</span>
+                <ArrowUpRight size={17} />
+              </MagneticButton>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Console Footer Bar */}
+      <div className="stage-bottomline ps5-stage-footer">
+        <span>{locale.hero.titleStart} · {locale.hero.titleAccent}</span>
         <a href="#about">
           <ArrowDown size={16} />
-          <span>{isArabic ? 'تعرّف عليّ ثم استكشف الأعمال' : 'SCROLL TO EXPLORE'}</span>
+          <span>{isArabic ? 'تعرّف عليّ واستكشف المزيد' : 'SCROLL FOR ABOUT & DETAILS'}</span>
         </a>
         <span className="stage-scroll-track">
           <i />

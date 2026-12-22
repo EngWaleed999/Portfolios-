@@ -3555,3 +3555,516 @@ main > section,
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* ==========================================================================
+   True PlayStation 5 Home Screen + Behind-Cover Slide-Out Project Reveal
+   ========================================================================== */
+
+.ps5-true-home {
+  position: relative;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: calc(100svh - 72px);
+  margin: 0 !important;
+  padding: 20px clamp(20px, 4vw, 64px) 24px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(145, 184, 236, 0.14);
+}
+
+.ps5-stage-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ps5-wallpaper-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  background-image:
+    linear-gradient(rgba(186, 214, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(186, 214, 255, 0.12) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse at 65% 40%, #000 10%, transparent 80%);
+}
+
+.ps5-wallpaper-glow {
+  position: absolute;
+  inset: 0;
+}
+
+.ps5-wallpaper-emblem {
+  position: absolute;
+  top: 46%;
+  right: 8%;
+  width: clamp(260px, 34vw, 440px);
+  height: clamp(260px, 34vw, 440px);
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  opacity: 0.85;
+}
+
+[dir="rtl"] .ps5-wallpaper-emblem {
+  right: auto;
+  left: 8%;
+}
+
+.ps5-emblem-core {
+  position: relative;
+  z-index: 2;
+  width: clamp(136px, 14vw, 184px);
+  height: clamp(136px, 14vw, 184px);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(170, 214, 255, 0.55);
+  border-radius: 42px;
+  background: linear-gradient(145deg, rgba(25, 58, 108, 0.52), rgba(7, 17, 36, 0.88));
+  color: #eef7ff;
+  backdrop-filter: blur(16px);
+  animation: featuredIconFloat 6s ease-in-out infinite;
+}
+
+.ps5-wallpaper-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 9, 20, 0.9) 0%, rgba(5, 9, 20, 0.58) 52%, rgba(5, 9, 20, 0.28) 100%),
+    linear-gradient(180deg, rgba(5, 9, 20, 0.45) 0%, rgba(5, 9, 20, 0.2) 45%, rgba(5, 9, 20, 0.92) 100%);
+}
+
+[dir="rtl"] .ps5-wallpaper-scrim {
+  background:
+    linear-gradient(270deg, rgba(5, 9, 20, 0.9) 0%, rgba(5, 9, 20, 0.58) 52%, rgba(5, 9, 20, 0.28) 100%),
+    linear-gradient(180deg, rgba(5, 9, 20, 0.45) 0%, rgba(5, 9, 20, 0.2) 45%, rgba(5, 9, 20, 0.92) 100%);
+}
+
+.ps5-top-strip,
+.ps5-shelf-section,
+.ps5-spotlight-area,
+.ps5-stage-footer {
+  position: relative;
+  z-index: 2;
+  width: min(1400px, 100%);
+  margin-inline: auto;
+}
+
+.ps5-top-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(154, 192, 240, 0.14);
+}
+
+.ps5-player-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border: 1px solid rgba(146, 186, 238, 0.22);
+  border-radius: 999px;
+  background: rgba(8, 17, 34, 0.68);
+  backdrop-filter: blur(12px);
+  font-size: 0.9375rem;
+  color: #cfe0f5;
+}
+
+.ps5-player-pill strong {
+  color: #ffffff;
+}
+
+.ps5-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps5-mini-cv-btn,
+.ps5-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid rgba(146, 186, 238, 0.22);
+  border-radius: 999px;
+  background: rgba(8, 17, 34, 0.68);
+  backdrop-filter: blur(12px);
+  color: #dbe8fa;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ps5-mini-cv-btn {
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.ps5-mini-cv-btn:hover {
+  border-color: var(--cyan);
+  background: rgba(31, 86, 165, 0.35);
+}
+
+.ps5-hint-pill {
+  color: #9bb5d8;
+}
+
+.ps5-shelf-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ps5-shelf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ps5-shelf-label {
+  color: #9eb8dc;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.ps5-game-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 10px 2px 14px;
+}
+
+.ps5-spotlight-area {
+  margin-top: auto;
+  padding: 10px 0 6px;
+  max-width: min(1400px, 100%);
+}
+
+.ps5-spotlight-content {
+  max-width: 740px;
+}
+
+.ps5-spotlight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ps5-project-badge {
+  padding: 5px 12px;
+  border: 1px solid rgba(114, 178, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(8, 18, 36, 0.7);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.ps5-project-period,
+.ps5-project-highlight {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #a8bdd9;
+}
+
+.ps5-project-highlight {
+  color: #eaf4ff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.ps5-spotlight-title {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+[dir="rtl"] .ps5-spotlight-title {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.ps5-spotlight-desc {
+  margin: 0;
+  max-width: 660px;
+  color: #d0def0;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.8;
+}
+
+.ps5-spotlight-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.ps5-spotlight-stack span {
+  padding: 6px 12px;
+  border: 1px solid rgba(154, 194, 245, 0.24);
+  border-radius: 8px;
+  background: rgba(9, 20, 40, 0.72);
+  color: #dce9fa;
+  font-size: 0.875rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.ps5-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.ps5-play-btn {
+  min-width: 200px;
+}
+
+/* Choreographed PS5 Behind-Cover Slide-Out Modal */
+.ps5-reveal-overlay {
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 40px);
+}
+
+.ps5-reveal-stage {
+  position: relative;
+  width: min(1180px, 100%);
+}
+
+.ps5-modal-close {
+  position: absolute;
+  top: -14px;
+  right: -6px;
+  z-index: 10;
+}
+
+[dir="rtl"] .ps5-modal-close {
+  right: auto;
+  left: -6px;
+}
+
+.ps5-reveal-pair {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+}
+
+.ps5-game-cover-card {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 460px;
+  padding: 24px;
+  border: 1px solid rgba(114, 180, 255, 0.6);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.ps5-cover-top,
+.ps5-cover-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ps5-cover-emblem {
+  position: relative;
+  z-index: 2;
+  width: 132px;
+  height: 132px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(176, 218, 255, 0.65);
+  border-radius: 34px;
+  background: rgba(8, 20, 40, 0.8);
+  color: #f0f8ff;
+  backdrop-filter: blur(12px);
+}
+
+.ps5-cover-code {
+  color: #d6e8ff;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.ps5-slideout-info-card {
+  position: relative;
+  z-index: 2;
+  margin-inline-start: -22px;
+  padding: 28px 30px 26px 44px;
+  border: 1px solid rgba(126, 174, 238, 0.35);
+  border-inline-start: 0;
+  border-radius: 0 24px 24px 0;
+  background: linear-gradient(155deg, rgba(12, 24, 44, 0.97), rgba(6, 12, 24, 0.99));
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.6);
+}
+
+[dir="rtl"] .ps5-slideout-info-card {
+  padding: 28px 44px 26px 30px;
+  border-radius: 24px 0 0 24px;
+}
+
+.ps5-info-header h2 {
+  margin: 12px 0 8px;
+  color: #ffffff;
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  line-height: 1.25;
+}
+
+.ps5-info-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+@media (max-width: 1024px) {
+  .ps5-game-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .ps5-reveal-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .ps5-game-cover-card {
+    min-height: 240px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .ps5-slideout-info-card {
+    margin-inline-start: 0;
+    margin-top: -16px;
+    padding: 30px 22px 22px;
+    border-inline-start: 1px solid rgba(126, 174, 238, 0.35);
+    border-radius: 0 0 20px 20px;
+  }
+
+  [dir="rtl"] .ps5-slideout-info-card {
+    padding: 30px 22px 22px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .ps5-info-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .ps5-true-home {
+    min-height: 0;
+    padding: 14px 14px 18px !important;
+    gap: 16px;
+  }
+
+  .ps5-wallpaper-emblem {
+    top: 28%;
+    right: -12%;
+    width: 220px;
+    height: 220px;
+    opacity: 0.45;
+  }
+
+  [dir="rtl"] .ps5-wallpaper-emblem {
+    right: auto;
+    left: -12%;
+  }
+
+  .ps5-top-strip {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ps5-hint-pill {
+    display: none;
+  }
+
+  .ps5-game-row {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    padding: 14px 4px 18px !important;
+    gap: 12px !important;
+  }
+
+  .ps5-spotlight-title {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
+
+  .ps5-spotlight-desc {
+    font-size: 1rem !important;
+  }
+
+  .ps5-spotlight-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ps5-spotlight-actions > * {
+    width: 100%;
+  }
+
+  .ps5-reveal-overlay {
+    padding: 12px;
+    align-items: start;
+  }
+
+  .ps5-modal-close {
+    top: 10px;
+    right: 10px;
+  }
+
+  [dir="rtl"] .ps5-modal-close {
+    right: auto;
+    left: 10px;
+  }
+
+  .ps5-game-cover-card {
+    min-height: 200px;
+    padding: 18px;
+  }
+
+  .ps5-cover-emblem {
+    width: 96px;
+    height: 96px;
+    border-radius: 26px;
+  }
+
+  .ps5-cover-emblem svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ps5-slideout-info-card {
+    padding: 24px 16px 18px;
+  }
+}
