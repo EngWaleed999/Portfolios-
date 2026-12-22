@@ -4068,3 +4068,32 @@ main > section,
     padding: 24px 16px 18px;
   }
 }
+
+
+.tile-app-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ps5-wallpaper-app-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 40px;
+  display: block;
+}
+
+.ps5-cover-emblem.is-photo {
+  padding: 0;
+  overflow: hidden;
+  border-width: 2px;
+}
+
+.ps5-cover-app-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

@@ -134,7 +134,11 @@ export function HomeStage({
                 boxShadow: `0 0 90px ${activeProject.theme.glow}`,
               }}
             >
-              <ActiveProjectIcon size={76} strokeWidth={1.2} />
+              {activeProject.iconImage ? (
+                <img className="ps5-wallpaper-app-icon" src={activeProject.iconImage} alt="" />
+              ) : (
+                <ActiveProjectIcon size={76} strokeWidth={1.2} />
+              )}
             </div>
           </div>
           <div className="ps5-wallpaper-scrim" />

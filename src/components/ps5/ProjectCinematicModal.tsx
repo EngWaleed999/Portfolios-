@@ -132,7 +132,7 @@ export function ProjectCinematicModal({
                   </div>
 
                   <motion.div
-                    className="ps5-cover-emblem"
+                    className={project.iconImage ? 'ps5-cover-emblem is-photo' : 'ps5-cover-emblem'}
                     style={{
                       borderColor: project.theme.accent,
                       boxShadow: `0 0 54px ${project.theme.glow}`,
@@ -141,7 +141,11 @@ export function ProjectCinematicModal({
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: 'spring', stiffness: 260, damping: 22, delay: 0.08 }}
                   >
-                    <Icon size={64} strokeWidth={1.25} />
+                    {project.iconImage ? (
+                      <img src={project.iconImage} alt={project.title} className="ps5-cover-app-img" />
+                    ) : (
+                      <Icon size={64} strokeWidth={1.25} />
+                    )}
                   </motion.div>
 
                   <div className="ps5-cover-bottom">

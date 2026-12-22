@@ -144,13 +144,19 @@ export function ProjectTile({
           style={{ background: project.theme.cardBg }}
           aria-hidden="true"
         >
-          <span className="art-grid" />
-          <span className="art-orbit" />
-          <span className="art-orbit art-orbit-small" />
-          <span className="art-window">
-            <Icon size={34} />
-          </span>
-          <span className="art-code">{project.codeLabel}</span>
+          {project.iconImage ? (
+            <img className="tile-app-icon" src={project.iconImage} alt="" />
+          ) : (
+            <>
+              <span className="art-grid" />
+              <span className="art-orbit" />
+              <span className="art-orbit art-orbit-small" />
+              <span className="art-window">
+                <Icon size={34} />
+              </span>
+              <span className="art-code">{project.codeLabel}</span>
+            </>
+          )}
           <span className="art-sheen" />
         </span>
 

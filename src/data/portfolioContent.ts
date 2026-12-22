@@ -24,6 +24,7 @@ export interface ProjectItem {
   highlight: string;
   codeLabel: string;
   iconKey: ProjectIconKey;
+  iconImage?: string;
   theme: ProjectTheme;
   link?: string;
   linkLabel?: string;
@@ -318,6 +319,7 @@ export const portfolioContent: Record<Language, PortfolioLocale> = {
           highlight: 'Client mobile application',
           codeLabel: 'BYAN / MOBILE',
           iconKey: 'byan',
+          iconImage: '/byan-icon.png',
           theme: projectThemes.byan,
           link: 'https://expo.dev/artifacts/eas/tuczd62sUYigMEuCe3Sx2_yVr4AVcwpMP3XW1jF-zxM.apk',
           linkLabel: 'Download Android app',
@@ -592,6 +594,7 @@ export const portfolioContent: Record<Language, PortfolioLocale> = {
           highlight: 'تطبيق جوال لعميل',
           codeLabel: 'BYAN / MOBILE',
           iconKey: 'byan',
+          iconImage: '/byan-icon.png',
           theme: projectThemes.byan,
           link: 'https://expo.dev/artifacts/eas/tuczd62sUYigMEuCe3Sx2_yVr4AVcwpMP3XW1jF-zxM.apk',
           linkLabel: 'تنزيل تطبيق Android',
