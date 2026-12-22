@@ -37,7 +37,7 @@ export function TopBar({
           <span className="brand-identity">
             <strong>WALEED ALODINY</strong>
             <small>
-              BACKEND ENGINEER <i /> SYSTEM BUILDER
+              SOFTWARE ENGINEER <i /> SYSTEM BUILDER
             </small>
           </span>
         </a>
